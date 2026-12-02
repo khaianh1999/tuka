@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "dev": "tuka-1999",
+    "prod": "tuka-prod"
+  }
+}

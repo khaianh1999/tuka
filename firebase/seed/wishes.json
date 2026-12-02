@@ -1,0 +1,1010 @@
+{
+  "tet-2027-title-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 100,
+    "slot": "title",
+    "text": "Chúc Mừng Năm Mới",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-2027-title-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 99,
+    "slot": "title",
+    "text": "Xuân An Khang",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-2027-title-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 98,
+    "slot": "title",
+    "text": "Vạn Sự Như Ý",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-2027-title-4": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 97,
+    "slot": "title",
+    "text": "Phúc Lộc Thọ",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-2027-title-5": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 96,
+    "slot": "title",
+    "text": "An Khang Thịnh Vượng",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-2027-title-6": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 95,
+    "slot": "title",
+    "text": "Năm Mới Phát Tài",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-2027-wish-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 100,
+    "slot": "wish",
+    "text": "An khang thịnh vượng",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-2027-wish-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 99,
+    "slot": "wish",
+    "text": "Vạn sự như ý, tỷ sự như mơ",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-2027-wish-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 98,
+    "slot": "wish",
+    "text": "Sức khỏe dồi dào, tiền vô như nước",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-2027-wish-4": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 97,
+    "slot": "wish",
+    "text": "Năm mới bình an, gia đình hạnh phúc",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-2027-wish-5": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 96,
+    "slot": "wish",
+    "text": "Chúc bố mẹ sống lâu trăm tuổi",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-2027-wish-6": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 95,
+    "slot": "wish",
+    "text": "Cung chúc tân xuân, phước lộc đầy nhà",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "giang-sinh-2026-title-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "giang-sinh-2026",
+    "priority": 100,
+    "slot": "title",
+    "text": "Merry Christmas",
+    "startAt": "2026-12-15",
+    "endAt": "2026-12-27"
+  },
+  "giang-sinh-2026-title-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "giang-sinh-2026",
+    "priority": 99,
+    "slot": "title",
+    "text": "Giáng Sinh An Lành",
+    "startAt": "2026-12-15",
+    "endAt": "2026-12-27"
+  },
+  "giang-sinh-2026-title-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "giang-sinh-2026",
+    "priority": 98,
+    "slot": "title",
+    "text": "Noel Ấm Áp",
+    "startAt": "2026-12-15",
+    "endAt": "2026-12-27"
+  },
+  "giang-sinh-2026-wish-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "giang-sinh-2026",
+    "priority": 100,
+    "slot": "wish",
+    "text": "Giáng sinh an lành, ấm áp bên nhau",
+    "startAt": "2026-12-15",
+    "endAt": "2026-12-27"
+  },
+  "giang-sinh-2026-wish-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "giang-sinh-2026",
+    "priority": 99,
+    "slot": "wish",
+    "text": "Chúc cả nhà một mùa đông thật ấm",
+    "startAt": "2026-12-15",
+    "endAt": "2026-12-27"
+  },
+  "giang-sinh-2026-wish-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "giang-sinh-2026",
+    "priority": 98,
+    "slot": "wish",
+    "text": "Mong mọi điều ước của bạn thành sự thật",
+    "startAt": "2026-12-15",
+    "endAt": "2026-12-27"
+  },
+  "valentine-2027-title-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "valentine-2027",
+    "priority": 100,
+    "slot": "title",
+    "text": "Yêu Em",
+    "startAt": "2027-02-08",
+    "endAt": "2027-02-15"
+  },
+  "valentine-2027-title-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "valentine-2027",
+    "priority": 99,
+    "slot": "title",
+    "text": "Mãi Bên Nhau",
+    "startAt": "2027-02-08",
+    "endAt": "2027-02-15"
+  },
+  "valentine-2027-title-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "valentine-2027",
+    "priority": 98,
+    "slot": "title",
+    "text": "Happy Valentine",
+    "startAt": "2027-02-08",
+    "endAt": "2027-02-15"
+  },
+  "valentine-2027-wish-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "valentine-2027",
+    "priority": 100,
+    "slot": "wish",
+    "text": "Cảm ơn em đã đến bên anh",
+    "startAt": "2027-02-08",
+    "endAt": "2027-02-15"
+  },
+  "valentine-2027-wish-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "valentine-2027",
+    "priority": 99,
+    "slot": "wish",
+    "text": "Valentine này và mãi về sau",
+    "startAt": "2027-02-08",
+    "endAt": "2027-02-15"
+  },
+  "valentine-2027-wish-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "valentine-2027",
+    "priority": 98,
+    "slot": "wish",
+    "text": "Có em là đủ",
+    "startAt": "2027-02-08",
+    "endAt": "2027-02-15"
+  },
+  "valentine-2027-wish-4": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "valentine-2027",
+    "priority": 97,
+    "slot": "wish",
+    "text": "Mỗi ngày bên nhau đều là Valentine",
+    "startAt": "2027-02-08",
+    "endAt": "2027-02-15"
+  },
+  "phu-nu-8-3-2027-title-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-8-3-2027",
+    "priority": 100,
+    "slot": "title",
+    "text": "Chúc Mừng 8/3",
+    "startAt": "2027-03-01",
+    "endAt": "2027-03-09"
+  },
+  "phu-nu-8-3-2027-title-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-8-3-2027",
+    "priority": 99,
+    "slot": "title",
+    "text": "Gửi Mẹ Yêu",
+    "startAt": "2027-03-01",
+    "endAt": "2027-03-09"
+  },
+  "phu-nu-8-3-2027-title-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-8-3-2027",
+    "priority": 98,
+    "slot": "title",
+    "text": "Gửi Nàng",
+    "startAt": "2027-03-01",
+    "endAt": "2027-03-09"
+  },
+  "phu-nu-8-3-2027-wish-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-8-3-2027",
+    "priority": 100,
+    "slot": "wish",
+    "text": "Chúc mẹ luôn khỏe mạnh và rạng rỡ",
+    "startAt": "2027-03-01",
+    "endAt": "2027-03-09"
+  },
+  "phu-nu-8-3-2027-wish-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-8-3-2027",
+    "priority": 99,
+    "slot": "wish",
+    "text": "Mãi xinh đẹp và hạnh phúc nhé",
+    "startAt": "2027-03-01",
+    "endAt": "2027-03-09"
+  },
+  "phu-nu-8-3-2027-wish-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-8-3-2027",
+    "priority": 98,
+    "slot": "wish",
+    "text": "Cảm ơn người phụ nữ tuyệt vời nhất",
+    "startAt": "2027-03-01",
+    "endAt": "2027-03-09"
+  },
+  "phu-nu-8-3-2027-wish-4": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-8-3-2027",
+    "priority": 97,
+    "slot": "wish",
+    "text": "Chúc chị em luôn tươi trẻ",
+    "startAt": "2027-03-01",
+    "endAt": "2027-03-09"
+  },
+  "tot-nghiep-2027-title-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tot-nghiep-2027",
+    "priority": 100,
+    "slot": "title",
+    "text": "Tốt Nghiệp Rồi!",
+    "startAt": "2027-05-15",
+    "endAt": "2027-07-01"
+  },
+  "tot-nghiep-2027-title-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tot-nghiep-2027",
+    "priority": 99,
+    "slot": "title",
+    "text": "Chúc Mừng Tân Cử Nhân",
+    "startAt": "2027-05-15",
+    "endAt": "2027-07-01"
+  },
+  "tot-nghiep-2027-title-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tot-nghiep-2027",
+    "priority": 98,
+    "slot": "title",
+    "text": "Hẹn Gặp Lại",
+    "startAt": "2027-05-15",
+    "endAt": "2027-07-01"
+  },
+  "tot-nghiep-2027-wish-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tot-nghiep-2027",
+    "priority": 100,
+    "slot": "wish",
+    "text": "Chúc bạn vững bước trên con đường mới",
+    "startAt": "2027-05-15",
+    "endAt": "2027-07-01"
+  },
+  "tot-nghiep-2027-wish-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tot-nghiep-2027",
+    "priority": 99,
+    "slot": "wish",
+    "text": "Thanh xuân rực rỡ, tương lai rộng mở",
+    "startAt": "2027-05-15",
+    "endAt": "2027-07-01"
+  },
+  "tot-nghiep-2027-wish-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tot-nghiep-2027",
+    "priority": 98,
+    "slot": "wish",
+    "text": "Cảm ơn những năm tháng bên nhau",
+    "startAt": "2027-05-15",
+    "endAt": "2027-07-01"
+  },
+  "khai-giang-2027-title-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "khai-giang-2027",
+    "priority": 100,
+    "slot": "title",
+    "text": "Năm Học Mới",
+    "startAt": "2027-08-20",
+    "endAt": "2027-09-06"
+  },
+  "khai-giang-2027-title-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "khai-giang-2027",
+    "priority": 99,
+    "slot": "title",
+    "text": "Ngày Đầu Đến Trường",
+    "startAt": "2027-08-20",
+    "endAt": "2027-09-06"
+  },
+  "khai-giang-2027-title-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "khai-giang-2027",
+    "priority": 98,
+    "slot": "title",
+    "text": "Con Yêu Cố Lên",
+    "startAt": "2027-08-20",
+    "endAt": "2027-09-06"
+  },
+  "khai-giang-2027-wish-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "khai-giang-2027",
+    "priority": 100,
+    "slot": "wish",
+    "text": "Chúc con chăm ngoan, học giỏi",
+    "startAt": "2027-08-20",
+    "endAt": "2027-09-06"
+  },
+  "khai-giang-2027-wish-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "khai-giang-2027",
+    "priority": 99,
+    "slot": "wish",
+    "text": "Năm học mới nhiều niềm vui",
+    "startAt": "2027-08-20",
+    "endAt": "2027-09-06"
+  },
+  "khai-giang-2027-wish-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "khai-giang-2027",
+    "priority": 98,
+    "slot": "wish",
+    "text": "Bố mẹ luôn tự hào về con",
+    "startAt": "2027-08-20",
+    "endAt": "2027-09-06"
+  },
+  "trung-thu-2027-title-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "trung-thu-2027",
+    "priority": 100,
+    "slot": "title",
+    "text": "Trung Thu Đoàn Viên",
+    "startAt": "2027-09-01",
+    "endAt": "2027-09-16"
+  },
+  "trung-thu-2027-title-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "trung-thu-2027",
+    "priority": 99,
+    "slot": "title",
+    "text": "Vui Tết Trung Thu",
+    "startAt": "2027-09-01",
+    "endAt": "2027-09-16"
+  },
+  "trung-thu-2027-title-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "trung-thu-2027",
+    "priority": 98,
+    "slot": "title",
+    "text": "Trăng Rằm Tháng Tám",
+    "startAt": "2027-09-01",
+    "endAt": "2027-09-16"
+  },
+  "trung-thu-2027-wish-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "trung-thu-2027",
+    "priority": 100,
+    "slot": "wish",
+    "text": "Trăng tròn, nhà vui, cả nhà sum họp",
+    "startAt": "2027-09-01",
+    "endAt": "2027-09-16"
+  },
+  "trung-thu-2027-wish-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "trung-thu-2027",
+    "priority": 99,
+    "slot": "wish",
+    "text": "Chúc bé một đêm rằm thật vui",
+    "startAt": "2027-09-01",
+    "endAt": "2027-09-16"
+  },
+  "trung-thu-2027-wish-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "trung-thu-2027",
+    "priority": 98,
+    "slot": "wish",
+    "text": "Trung thu đầy đủ, ấm êm",
+    "startAt": "2027-09-01",
+    "endAt": "2027-09-16"
+  },
+  "phu-nu-20-10-2027-title-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-20-10-2027",
+    "priority": 100,
+    "slot": "title",
+    "text": "Chúc Mừng 20/10",
+    "startAt": "2027-10-13",
+    "endAt": "2027-10-21"
+  },
+  "phu-nu-20-10-2027-title-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-20-10-2027",
+    "priority": 99,
+    "slot": "title",
+    "text": "Gửi Mẹ",
+    "startAt": "2027-10-13",
+    "endAt": "2027-10-21"
+  },
+  "phu-nu-20-10-2027-title-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-20-10-2027",
+    "priority": 98,
+    "slot": "title",
+    "text": "Gửi Em",
+    "startAt": "2027-10-13",
+    "endAt": "2027-10-21"
+  },
+  "phu-nu-20-10-2027-wish-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-20-10-2027",
+    "priority": 100,
+    "slot": "wish",
+    "text": "Gửi mẹ lời cảm ơn và yêu thương",
+    "startAt": "2027-10-13",
+    "endAt": "2027-10-21"
+  },
+  "phu-nu-20-10-2027-wish-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-20-10-2027",
+    "priority": 99,
+    "slot": "wish",
+    "text": "Chúc em luôn xinh đẹp và hạnh phúc",
+    "startAt": "2027-10-13",
+    "endAt": "2027-10-21"
+  },
+  "phu-nu-20-10-2027-wish-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-20-10-2027",
+    "priority": 98,
+    "slot": "wish",
+    "text": "Chúc chị em luôn rạng ngời",
+    "startAt": "2027-10-13",
+    "endAt": "2027-10-21"
+  },
+  "nha-giao-20-11-2027-title-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "nha-giao-20-11-2027",
+    "priority": 100,
+    "slot": "title",
+    "text": "Tri Ân Thầy Cô",
+    "startAt": "2027-11-01",
+    "endAt": "2027-11-21"
+  },
+  "nha-giao-20-11-2027-title-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "nha-giao-20-11-2027",
+    "priority": 99,
+    "slot": "title",
+    "text": "Mừng Ngày 20/11",
+    "startAt": "2027-11-01",
+    "endAt": "2027-11-21"
+  },
+  "nha-giao-20-11-2027-title-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "nha-giao-20-11-2027",
+    "priority": 98,
+    "slot": "title",
+    "text": "Cảm Ơn Cô",
+    "startAt": "2027-11-01",
+    "endAt": "2027-11-21"
+  },
+  "nha-giao-20-11-2027-wish-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "nha-giao-20-11-2027",
+    "priority": 100,
+    "slot": "wish",
+    "text": "Cảm ơn thầy cô đã dìu dắt chúng em",
+    "startAt": "2027-11-01",
+    "endAt": "2027-11-21"
+  },
+  "nha-giao-20-11-2027-wish-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "nha-giao-20-11-2027",
+    "priority": 99,
+    "slot": "wish",
+    "text": "Chúc thầy cô luôn mạnh khỏe, hạnh phúc",
+    "startAt": "2027-11-01",
+    "endAt": "2027-11-21"
+  },
+  "nha-giao-20-11-2027-wish-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "nha-giao-20-11-2027",
+    "priority": 98,
+    "slot": "wish",
+    "text": "Một chữ cũng là thầy, nửa chữ cũng là thầy",
+    "startAt": "2027-11-01",
+    "endAt": "2027-11-21"
+  },
+  "sinh-nhat-title-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "sinh-nhat",
+    "priority": 100,
+    "slot": "title",
+    "text": "Happy Birthday"
+  },
+  "sinh-nhat-title-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "sinh-nhat",
+    "priority": 99,
+    "slot": "title",
+    "text": "Sinh Nhật Vui Vẻ"
+  },
+  "sinh-nhat-title-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "sinh-nhat",
+    "priority": 98,
+    "slot": "title",
+    "text": "Mừng Tuổi Mới"
+  },
+  "sinh-nhat-wish-1": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "sinh-nhat",
+    "priority": 100,
+    "slot": "wish",
+    "text": "Chúc mừng sinh nhật, tuổi mới thật vui"
+  },
+  "sinh-nhat-wish-2": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "sinh-nhat",
+    "priority": 99,
+    "slot": "wish",
+    "text": "Thêm tuổi mới, thêm nhiều niềm vui"
+  },
+  "sinh-nhat-wish-3": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "sinh-nhat",
+    "priority": 98,
+    "slot": "wish",
+    "text": "Chúc bạn luôn khỏe mạnh và hạnh phúc"
+  }
+}

@@ -1,0 +1,955 @@
+{
+  "den-do-don-xuan": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 40,
+    "name": "Đèn đỏ đón xuân",
+    "description": "Đèn lồng đỏ và ánh vàng ấm, hợp video cả nhà.",
+    "previewImage": "videoTemplates/den-do/preview.jpg",
+    "isPremium": true,
+    "minPhotos": 10,
+    "maxPhotos": 16,
+    "secondsPerPhoto": 3.69,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "2026 của nhà mình",
+      "Năm mới bình an",
+      "Gửi bố mẹ, con nhớ nhà",
+      "Tết này có em"
+    ],
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16",
+    "defaultPhotos": 16,
+    "isFeatured": true
+  },
+  "dao-no": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 50,
+    "name": "Đào nở",
+    "description": "Cành đào nở dần qua từng tấm ảnh, chữ hiện chậm ở cuối. Hợp để gửi gia đình hoặc đăng đầu năm.",
+    "previewImage": "videoTemplates/dao-no/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 8,
+    "maxPhotos": 16,
+    "secondsPerPhoto": 4.3,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "xuan-sum-vay",
+    "suggestedMessages": [
+      "2026 của nhà mình",
+      "Năm mới bình an",
+      "Gửi bố mẹ, con nhớ nhà",
+      "Tết này có em"
+    ],
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16",
+    "defaultPhotos": 12
+  },
+  "giao-thua": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 30,
+    "name": "Giao thừa",
+    "description": "Pháo hoa giao thừa, nhịp nhanh, hợp đăng TikTok.",
+    "previewImage": "videoTemplates/giao-thua/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 6,
+    "maxPhotos": 10,
+    "secondsPerPhoto": 4.5,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "xuan-sum-vay",
+    "suggestedMessages": [
+      "2026 của nhà mình",
+      "Năm mới bình an",
+      "Gửi bố mẹ, con nhớ nhà",
+      "Tết này có em"
+    ],
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16",
+    "defaultPhotos": 10
+  },
+  "sum-vay": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 20,
+    "name": "Sum vầy",
+    "description": "Mâm cơm, tiếng cười, khoảnh khắc cả nhà quây quần ngày Tết.",
+    "previewImage": "videoTemplates/sum-vay/preview.jpg",
+    "isPremium": true,
+    "minPhotos": 5,
+    "maxPhotos": 8,
+    "secondsPerPhoto": 4.9,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "xuan-sum-vay",
+    "suggestedMessages": [
+      "2026 của nhà mình",
+      "Năm mới bình an",
+      "Gửi bố mẹ, con nhớ nhà",
+      "Tết này có em"
+    ],
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16",
+    "defaultPhotos": 8
+  },
+  "gui-bo-me": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 10,
+    "name": "Gửi bố mẹ",
+    "description": "Vài tấm ảnh, một lời nhắn. Video ngắn gửi bố mẹ dịp Tết.",
+    "previewImage": "videoTemplates/gui-bo-me/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 4,
+    "maxPhotos": 6,
+    "secondsPerPhoto": 5.5,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "2026 của nhà mình",
+      "Năm mới bình an",
+      "Gửi bố mẹ, con nhớ nhà",
+      "Tết này có em"
+    ],
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16",
+    "defaultPhotos": 6
+  },
+  "trang-ram": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "trung-thu-2027",
+    "priority": 30,
+    "name": "Trăng rằm",
+    "description": "Trăng rằm lên dần, ảnh của bé hiện dưới ánh trăng.",
+    "previewImage": "videoTemplates/trang-ram/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 8,
+    "maxPhotos": 16,
+    "secondsPerPhoto": 4.3,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Trung thu của bé",
+      "Đêm trăng rằm nhà mình",
+      "Rước đèn cùng con"
+    ],
+    "startAt": "2027-09-01",
+    "endAt": "2027-09-16",
+    "defaultPhotos": 12
+  },
+  "ong-sao": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "trung-thu-2027",
+    "priority": 20,
+    "name": "Ông sao",
+    "description": "Đèn ông sao xoay, nhịp vui cho các bé.",
+    "previewImage": "videoTemplates/ong-sao/preview.jpg",
+    "isPremium": true,
+    "minPhotos": 10,
+    "maxPhotos": 16,
+    "secondsPerPhoto": 3.69,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Trung thu của bé",
+      "Đêm trăng rằm nhà mình",
+      "Rước đèn cùng con"
+    ],
+    "startAt": "2027-09-01",
+    "endAt": "2027-09-16",
+    "defaultPhotos": 16,
+    "isFeatured": true
+  },
+  "ruoc-den": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "trung-thu-2027",
+    "priority": 10,
+    "name": "Rước đèn",
+    "description": "Đoàn rước đèn trong xóm, hợp ảnh cả nhà đêm rằm.",
+    "previewImage": "videoTemplates/ruoc-den/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 6,
+    "maxPhotos": 10,
+    "secondsPerPhoto": 4.5,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Trung thu của bé",
+      "Đêm trăng rằm nhà mình",
+      "Rước đèn cùng con"
+    ],
+    "startAt": "2027-09-01",
+    "endAt": "2027-09-16",
+    "defaultPhotos": 10
+  },
+  "gs-cay-thong": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "giang-sinh-2026",
+    "priority": 30,
+    "name": "Cây thông",
+    "description": "Đèn nháy trên cây thông, ảnh hiện dần như món quà được mở.",
+    "previewImage": "videoTemplates/gs-cay-thong/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 6,
+    "maxPhotos": 12,
+    "defaultPhotos": 10,
+    "secondsPerPhoto": 4.5,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Mùa đông năm nay",
+      "Giáng sinh an lành",
+      "Gửi cả nhà yêu thương"
+    ],
+    "isFeatured": true,
+    "startAt": "2026-12-15",
+    "endAt": "2026-12-27"
+  },
+  "gs-tuyet-roi": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "giang-sinh-2026",
+    "priority": 20,
+    "name": "Tuyết rơi",
+    "description": "Tuyết rơi nhẹ qua từng tấm ảnh, nhịp chậm và ấm.",
+    "previewImage": "videoTemplates/gs-tuyet-roi/preview.jpg",
+    "isPremium": true,
+    "minPhotos": 8,
+    "maxPhotos": 16,
+    "defaultPhotos": 12,
+    "secondsPerPhoto": 4.3,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Mùa đông năm nay",
+      "Giáng sinh an lành",
+      "Gửi cả nhà yêu thương"
+    ],
+    "isFeatured": false,
+    "startAt": "2026-12-15",
+    "endAt": "2026-12-27"
+  },
+  "gs-hop-qua": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "giang-sinh-2026",
+    "priority": 10,
+    "name": "Hộp quà",
+    "description": "Mỗi tấm ảnh là một hộp quà, hợp video cả nhà.",
+    "previewImage": "videoTemplates/gs-hop-qua/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 5,
+    "maxPhotos": 10,
+    "defaultPhotos": 8,
+    "secondsPerPhoto": 4.9,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Mùa đông năm nay",
+      "Giáng sinh an lành",
+      "Gửi cả nhà yêu thương"
+    ],
+    "isFeatured": false,
+    "startAt": "2026-12-15",
+    "endAt": "2026-12-27"
+  },
+  "val-tim-hong": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "valentine-2027",
+    "priority": 30,
+    "name": "Tim hồng",
+    "description": "Tim hồng bay lên quanh ảnh hai bạn.",
+    "previewImage": "videoTemplates/val-tim-hong/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 6,
+    "maxPhotos": 12,
+    "defaultPhotos": 10,
+    "secondsPerPhoto": 4.5,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Chuyện hai đứa mình",
+      "Mãi bên nhau",
+      "Valentine của tụi mình"
+    ],
+    "isFeatured": true,
+    "startAt": "2027-02-08",
+    "endAt": "2027-02-15"
+  },
+  "val-thu-tay": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "valentine-2027",
+    "priority": 20,
+    "name": "Thư tay",
+    "description": "Như một lá thư tay, chữ hiện chậm ở cuối.",
+    "previewImage": "videoTemplates/val-thu-tay/preview.jpg",
+    "isPremium": true,
+    "minPhotos": 8,
+    "maxPhotos": 16,
+    "defaultPhotos": 12,
+    "secondsPerPhoto": 4.3,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Chuyện hai đứa mình",
+      "Mãi bên nhau",
+      "Valentine của tụi mình"
+    ],
+    "isFeatured": false,
+    "startAt": "2027-02-08",
+    "endAt": "2027-02-15"
+  },
+  "val-polaroid": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "valentine-2027",
+    "priority": 10,
+    "name": "Polaroid đôi ta",
+    "description": "Ảnh rơi xuống như những tấm polaroid.",
+    "previewImage": "videoTemplates/val-polaroid/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 5,
+    "maxPhotos": 10,
+    "defaultPhotos": 8,
+    "secondsPerPhoto": 4.9,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Chuyện hai đứa mình",
+      "Mãi bên nhau",
+      "Valentine của tụi mình"
+    ],
+    "isFeatured": false,
+    "startAt": "2027-02-08",
+    "endAt": "2027-02-15"
+  },
+  "p83-tulip": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-8-3-2027",
+    "priority": 30,
+    "name": "Tulip tặng mẹ",
+    "description": "Tulip nở dần, nhạc nhẹ nhàng, hợp gửi mẹ.",
+    "previewImage": "videoTemplates/p83-tulip/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 6,
+    "maxPhotos": 12,
+    "defaultPhotos": 10,
+    "secondsPerPhoto": 4.5,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Gửi mẹ yêu",
+      "Cảm ơn người phụ nữ của con",
+      "Chúc nàng luôn rạng rỡ"
+    ],
+    "isFeatured": true,
+    "startAt": "2027-03-01",
+    "endAt": "2027-03-09"
+  },
+  "p83-doa-hoa": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-8-3-2027",
+    "priority": 20,
+    "name": "Đóa hoa dịu dàng",
+    "description": "Một đóa hoa lớn mở ra qua từng tấm ảnh.",
+    "previewImage": "videoTemplates/p83-doa-hoa/preview.jpg",
+    "isPremium": true,
+    "minPhotos": 8,
+    "maxPhotos": 16,
+    "defaultPhotos": 12,
+    "secondsPerPhoto": 4.3,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Gửi mẹ yêu",
+      "Cảm ơn người phụ nữ của con",
+      "Chúc nàng luôn rạng rỡ"
+    ],
+    "isFeatured": false,
+    "startAt": "2027-03-01",
+    "endAt": "2027-03-09"
+  },
+  "p83-gui-me": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-8-3-2027",
+    "priority": 10,
+    "name": "Gửi mẹ",
+    "description": "Cánh hoa bay, vài tấm ảnh và một lời nhắn.",
+    "previewImage": "videoTemplates/p83-gui-me/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 4,
+    "maxPhotos": 8,
+    "defaultPhotos": 6,
+    "secondsPerPhoto": 5.5,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Gửi mẹ yêu",
+      "Cảm ơn người phụ nữ của con",
+      "Chúc nàng luôn rạng rỡ"
+    ],
+    "isFeatured": false,
+    "startAt": "2027-03-01",
+    "endAt": "2027-03-09"
+  },
+  "tn-hoa-phuong": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tot-nghiep-2027",
+    "priority": 30,
+    "name": "Hoa phượng",
+    "description": "Phượng đỏ rơi, nhắc mùa hè cuối cấp.",
+    "previewImage": "videoTemplates/tn-hoa-phuong/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 8,
+    "maxPhotos": 16,
+    "defaultPhotos": 12,
+    "secondsPerPhoto": 4.3,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Tạm biệt mái trường",
+      "Thanh xuân của tụi mình",
+      "Ra trường rồi!"
+    ],
+    "isFeatured": true,
+    "startAt": "2027-05-15",
+    "endAt": "2027-07-01"
+  },
+  "tn-luu-but": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tot-nghiep-2027",
+    "priority": 20,
+    "name": "Lưu bút",
+    "description": "Như lật trang lưu bút, mỗi trang một tấm ảnh.",
+    "previewImage": "videoTemplates/tn-luu-but/preview.jpg",
+    "isPremium": true,
+    "minPhotos": 8,
+    "maxPhotos": 16,
+    "defaultPhotos": 12,
+    "secondsPerPhoto": 4.3,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Tạm biệt mái trường",
+      "Thanh xuân của tụi mình",
+      "Ra trường rồi!"
+    ],
+    "isFeatured": false,
+    "startAt": "2027-05-15",
+    "endAt": "2027-07-01"
+  },
+  "tn-ao-trang": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tot-nghiep-2027",
+    "priority": 10,
+    "name": "Áo trắng",
+    "description": "Mũ tốt nghiệp tung lên, nhịp vui.",
+    "previewImage": "videoTemplates/tn-ao-trang/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 6,
+    "maxPhotos": 12,
+    "defaultPhotos": 10,
+    "secondsPerPhoto": 4.5,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Tạm biệt mái trường",
+      "Thanh xuân của tụi mình",
+      "Ra trường rồi!"
+    ],
+    "isFeatured": false,
+    "startAt": "2027-05-15",
+    "endAt": "2027-07-01"
+  },
+  "kg-ngay-dau": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "khai-giang-2027",
+    "priority": 30,
+    "name": "Ngày đầu đến trường",
+    "description": "Nắng sớm ở cổng trường, ảnh hiện dần.",
+    "previewImage": "videoTemplates/kg-ngay-dau/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 6,
+    "maxPhotos": 12,
+    "defaultPhotos": 10,
+    "secondsPerPhoto": 4.5,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Ngày đầu đến trường",
+      "Năm học mới thật vui",
+      "Con lớn rồi"
+    ],
+    "isFeatured": true,
+    "startAt": "2027-08-20",
+    "endAt": "2027-09-06"
+  },
+  "kg-bong-bay": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "khai-giang-2027",
+    "priority": 20,
+    "name": "Bóng bay",
+    "description": "Bóng bay xanh vàng, nhịp vui cho các bé.",
+    "previewImage": "videoTemplates/kg-bong-bay/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 5,
+    "maxPhotos": 10,
+    "defaultPhotos": 8,
+    "secondsPerPhoto": 4.9,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Ngày đầu đến trường",
+      "Năm học mới thật vui",
+      "Con lớn rồi"
+    ],
+    "isFeatured": false,
+    "startAt": "2027-08-20",
+    "endAt": "2027-09-06"
+  },
+  "kg-cap-sach": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "khai-giang-2027",
+    "priority": 10,
+    "name": "Cặp sách mới",
+    "description": "Cặp sách, bút chì và những bước chân đầu tiên.",
+    "previewImage": "videoTemplates/kg-cap-sach/preview.jpg",
+    "isPremium": true,
+    "minPhotos": 8,
+    "maxPhotos": 16,
+    "defaultPhotos": 12,
+    "secondsPerPhoto": 4.3,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Ngày đầu đến trường",
+      "Năm học mới thật vui",
+      "Con lớn rồi"
+    ],
+    "isFeatured": false,
+    "startAt": "2027-08-20",
+    "endAt": "2027-09-06"
+  },
+  "p2010-hoa-hong": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-20-10-2027",
+    "priority": 30,
+    "name": "Hoa hồng tháng Mười",
+    "description": "Hoa hồng nở chậm, sang trọng và dịu dàng.",
+    "previewImage": "videoTemplates/p2010-hoa-hong/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 6,
+    "maxPhotos": 12,
+    "defaultPhotos": 10,
+    "secondsPerPhoto": 4.5,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Gửi mẹ yêu",
+      "Chúc nàng mãi xinh tươi",
+      "Cảm ơn em"
+    ],
+    "isFeatured": true,
+    "startAt": "2027-10-13",
+    "endAt": "2027-10-21"
+  },
+  "p2010-gui-me": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-20-10-2027",
+    "priority": 20,
+    "name": "Gửi mẹ",
+    "description": "Một trái tim, vài cánh hoa và lời nhắn cho mẹ.",
+    "previewImage": "videoTemplates/p2010-gui-me/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 4,
+    "maxPhotos": 8,
+    "defaultPhotos": 6,
+    "secondsPerPhoto": 5.5,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Gửi mẹ yêu",
+      "Chúc nàng mãi xinh tươi",
+      "Cảm ơn em"
+    ],
+    "isFeatured": false,
+    "startAt": "2027-10-13",
+    "endAt": "2027-10-21"
+  },
+  "p2010-nang-tho": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-20-10-2027",
+    "priority": 10,
+    "name": "Nàng thơ",
+    "description": "Cành hoa mềm, nhịp chậm, hợp ảnh chân dung.",
+    "previewImage": "videoTemplates/p2010-nang-tho/preview.jpg",
+    "isPremium": true,
+    "minPhotos": 8,
+    "maxPhotos": 16,
+    "defaultPhotos": 12,
+    "secondsPerPhoto": 4.3,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Gửi mẹ yêu",
+      "Chúc nàng mãi xinh tươi",
+      "Cảm ơn em"
+    ],
+    "isFeatured": false,
+    "startAt": "2027-10-13",
+    "endAt": "2027-10-21"
+  },
+  "ng-bang-den": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "nha-giao-20-11-2027",
+    "priority": 30,
+    "name": "Bảng đen",
+    "description": "Bụi phấn và bảng đen, kỷ niệm lớp học.",
+    "previewImage": "videoTemplates/ng-bang-den/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 6,
+    "maxPhotos": 12,
+    "defaultPhotos": 10,
+    "secondsPerPhoto": 4.5,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Tri ân thầy cô",
+      "Lớp mình nhớ thầy cô",
+      "Cảm ơn cô"
+    ],
+    "isFeatured": true,
+    "startAt": "2027-11-01",
+    "endAt": "2027-11-21"
+  },
+  "ng-hoa-cuc": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "nha-giao-20-11-2027",
+    "priority": 20,
+    "name": "Hoa cúc",
+    "description": "Hoa cúc vàng nở quanh ảnh cả lớp.",
+    "previewImage": "videoTemplates/ng-hoa-cuc/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 8,
+    "maxPhotos": 16,
+    "defaultPhotos": 12,
+    "secondsPerPhoto": 4.3,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Tri ân thầy cô",
+      "Lớp mình nhớ thầy cô",
+      "Cảm ơn cô"
+    ],
+    "isFeatured": false,
+    "startAt": "2027-11-01",
+    "endAt": "2027-11-21"
+  },
+  "ng-tri-an": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "nha-giao-20-11-2027",
+    "priority": 10,
+    "name": "Tri ân thầy cô",
+    "description": "Trang sách mở ra, lời cảm ơn hiện ở cuối.",
+    "previewImage": "videoTemplates/ng-tri-an/preview.jpg",
+    "isPremium": true,
+    "minPhotos": 8,
+    "maxPhotos": 16,
+    "defaultPhotos": 12,
+    "secondsPerPhoto": 4.3,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Tri ân thầy cô",
+      "Lớp mình nhớ thầy cô",
+      "Cảm ơn cô"
+    ],
+    "isFeatured": false,
+    "startAt": "2027-11-01",
+    "endAt": "2027-11-21"
+  },
+  "sn-banh-kem": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "sinh-nhat",
+    "priority": 30,
+    "name": "Bánh kem",
+    "description": "Nến thắp trên bánh kem, ảnh hiện theo nhịp vui.",
+    "previewImage": "videoTemplates/sn-banh-kem/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 6,
+    "maxPhotos": 12,
+    "defaultPhotos": 10,
+    "secondsPerPhoto": 4.5,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Chúc mừng sinh nhật",
+      "Thêm một tuổi mới",
+      "Sinh nhật vui vẻ nhé"
+    ],
+    "isFeatured": true
+  },
+  "sn-bong-bay": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "sinh-nhat",
+    "priority": 20,
+    "name": "Bóng bay",
+    "description": "Bóng bay bay lên quanh ảnh, hợp cho bé.",
+    "previewImage": "videoTemplates/sn-bong-bay/preview.jpg",
+    "isPremium": false,
+    "minPhotos": 5,
+    "maxPhotos": 10,
+    "defaultPhotos": 8,
+    "secondsPerPhoto": 4.9,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Chúc mừng sinh nhật",
+      "Thêm một tuổi mới",
+      "Sinh nhật vui vẻ nhé"
+    ],
+    "isFeatured": false
+  },
+  "sn-confetti": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "sinh-nhat",
+    "priority": 10,
+    "name": "Confetti",
+    "description": "Confetti nổ tung, nhịp nhanh, hợp đăng TikTok.",
+    "previewImage": "videoTemplates/sn-confetti/preview.jpg",
+    "isPremium": true,
+    "minPhotos": 8,
+    "maxPhotos": 16,
+    "defaultPhotos": 12,
+    "secondsPerPhoto": 4.3,
+    "transitionSeconds": 0.6,
+    "transition": "fade",
+    "defaultMusicId": "am-ap-dau-nam",
+    "suggestedMessages": [
+      "Chúc mừng sinh nhật",
+      "Thêm một tuổi mới",
+      "Sinh nhật vui vẻ nhé"
+    ],
+    "isFeatured": false
+  }
+}

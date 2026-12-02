@@ -1,0 +1,246 @@
+{
+  "tet-2027": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 10,
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16",
+    "name": "Tết Đinh Mùi 2027",
+    "eyebrow": "TẾT ĐINH MÙI · 2027",
+    "headline": "Một năm của nhà mình, kể lại trong một phút.",
+    "countdownTo": "2027-02-06",
+    "countdownLabel": "nữa là mùng 1 Tết",
+    "heroImage": "occasions/tet-2027/hero.jpg",
+    "colors": {
+      "accent": "#F2C45A",
+      "background": "#120807"
+    },
+    "shortName": "Tết",
+    "headlineAccent": "kể lại",
+    "giftTitle": "Quà Tết gửi người thương"
+  },
+  "trung-thu-2027": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 5,
+    "startAt": "2027-09-01",
+    "endAt": "2027-09-16",
+    "name": "Trung thu 2027",
+    "eyebrow": "TRUNG THU · RẰM THÁNG TÁM",
+    "headline": "Đêm trăng rằm của bé, lưu lại thành thước phim.",
+    "countdownTo": "2027-09-15",
+    "countdownLabel": "nữa là rằm tháng Tám",
+    "heroImage": "occasions/trung-thu-2027/hero.jpg",
+    "colors": {
+      "accent": "#FFD56B",
+      "background": "#0B1226"
+    },
+    "shortName": "Trung thu",
+    "headlineAccent": "lưu lại",
+    "giftTitle": "Quà Trung thu cho cả nhà"
+  },
+  "giang-sinh-2026": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 20,
+    "startAt": "2026-12-15",
+    "endAt": "2026-12-27",
+    "name": "Giáng sinh 2026",
+    "shortName": "Giáng sinh",
+    "eyebrow": "GIÁNG SINH · 2026",
+    "headline": "Một mùa đông ấm, gói lại trong một phút.",
+    "headlineAccent": "ấm",
+    "countdownTo": "2026-12-25",
+    "countdownLabel": "nữa là Giáng sinh",
+    "giftTitle": "Quà Giáng sinh ấm áp",
+    "colors": {
+      "accent": "#D4AF37",
+      "background": "#0A1A12"
+    },
+    "heroImage": "occasions/giang-sinh-2026/hero.jpg"
+  },
+  "valentine-2027": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 20,
+    "startAt": "2027-02-08",
+    "endAt": "2027-02-15",
+    "name": "Valentine 2027",
+    "shortName": "Valentine",
+    "eyebrow": "VALENTINE · 14/2",
+    "headline": "Chuyện hai đứa mình, kể lại thật ngọt.",
+    "headlineAccent": "thật ngọt",
+    "countdownTo": "2027-02-14",
+    "countdownLabel": "nữa là Valentine",
+    "giftTitle": "Quà Valentine cho người thương",
+    "colors": {
+      "accent": "#E84A72",
+      "background": "#2A0A14"
+    },
+    "heroImage": "occasions/valentine-2027/hero.jpg"
+  },
+  "phu-nu-8-3-2027": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 20,
+    "startAt": "2027-03-01",
+    "endAt": "2027-03-09",
+    "name": "Quốc tế Phụ nữ 8/3",
+    "shortName": "8/3",
+    "eyebrow": "QUỐC TẾ PHỤ NỮ · 8/3",
+    "headline": "Gửi người phụ nữ của đời mình một lời cảm ơn.",
+    "headlineAccent": "lời cảm ơn",
+    "countdownTo": "2027-03-08",
+    "countdownLabel": "nữa là 8/3",
+    "giftTitle": "Quà 8/3 tặng mẹ và nàng",
+    "colors": {
+      "accent": "#F4A7B9",
+      "background": "#2A1020"
+    },
+    "heroImage": "occasions/phu-nu-8-3-2027/hero.jpg"
+  },
+  "tot-nghiep-2027": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 15,
+    "startAt": "2027-05-15",
+    "endAt": "2027-07-01",
+    "name": "Mùa tốt nghiệp 2027",
+    "shortName": "tốt nghiệp",
+    "eyebrow": "MÙA TỐT NGHIỆP · 2027",
+    "headline": "Thanh xuân áo trắng, giữ lại trong một thước phim.",
+    "headlineAccent": "áo trắng",
+    "giftTitle": "Quà tốt nghiệp ý nghĩa",
+    "colors": {
+      "accent": "#E2492F",
+      "background": "#1F0E0A"
+    },
+    "heroImage": "occasions/tot-nghiep-2027/hero.jpg"
+  },
+  "khai-giang-2027": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 15,
+    "startAt": "2027-08-20",
+    "endAt": "2027-09-06",
+    "name": "Khai giảng 2027",
+    "shortName": "khai giảng",
+    "eyebrow": "NĂM HỌC MỚI · 5/9",
+    "headline": "Ngày đầu đến trường của con, nhớ mãi về sau.",
+    "headlineAccent": "nhớ mãi",
+    "countdownTo": "2027-09-05",
+    "countdownLabel": "nữa là khai giảng",
+    "giftTitle": "Quà năm học mới cho con",
+    "colors": {
+      "accent": "#F2C94C",
+      "background": "#0B1A33"
+    },
+    "heroImage": "occasions/khai-giang-2027/hero.jpg"
+  },
+  "phu-nu-20-10-2027": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 20,
+    "startAt": "2027-10-13",
+    "endAt": "2027-10-21",
+    "name": "Phụ nữ Việt Nam 20/10",
+    "shortName": "20/10",
+    "eyebrow": "PHỤ NỮ VIỆT NAM · 20/10",
+    "headline": "Một bó hoa bằng những khoảnh khắc đẹp nhất.",
+    "headlineAccent": "khoảnh khắc",
+    "countdownTo": "2027-10-20",
+    "countdownLabel": "nữa là 20/10",
+    "giftTitle": "Quà 20/10 tặng mẹ và nàng",
+    "colors": {
+      "accent": "#E57A8F",
+      "background": "#24101A"
+    },
+    "heroImage": "occasions/phu-nu-20-10-2027/hero.jpg"
+  },
+  "nha-giao-20-11-2027": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 20,
+    "startAt": "2027-11-01",
+    "endAt": "2027-11-21",
+    "name": "Nhà giáo Việt Nam 20/11",
+    "shortName": "20/11",
+    "eyebrow": "NHÀ GIÁO VIỆT NAM · 20/11",
+    "headline": "Lời tri ân gửi thầy cô, bằng những kỷ niệm lớp mình.",
+    "headlineAccent": "tri ân",
+    "countdownTo": "2027-11-20",
+    "countdownLabel": "nữa là 20/11",
+    "giftTitle": "Quà tri ân thầy cô",
+    "colors": {
+      "accent": "#F4C542",
+      "background": "#0F1F19"
+    },
+    "heroImage": "occasions/nha-giao-20-11-2027/hero.jpg"
+  },
+  "sinh-nhat": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 1,
+    "name": "Sinh nhật",
+    "shortName": "sinh nhật",
+    "eyebrow": "SINH NHẬT · QUANH NĂM",
+    "headline": "Thêm một tuổi, thêm một thước phim để nhớ.",
+    "headlineAccent": "thước phim",
+    "giftTitle": "Quà sinh nhật bất ngờ",
+    "colors": {
+      "accent": "#FF8FAB",
+      "background": "#1E0F1A"
+    },
+    "heroImage": "occasions/sinh-nhat/hero.jpg"
+  }
+}

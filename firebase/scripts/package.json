@@ -1,0 +1,12 @@
+{
+  "name": "tuka-admin-scripts",
+  "private": true,
+  "description": "Script quản trị: gán quyền admin, nạp dữ liệu mẫu",
+  "scripts": {
+    "set-admin": "node set-admin.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}

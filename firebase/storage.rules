@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Ảnh nền, mẫu, quà, font, nhạc: ai cũng tải được, chỉ admin được upload.
+// KHÔNG có thư mục nào cho ảnh/video của người dùng (ảnh không rời máy).
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    match /{folder}/{allPaths=**} {
+      allow read: if folder in [
+        'occasions', 'videoTemplates', 'greetings', 'gifts', 'fonts', 'music'
+      ];
+      allow write: if isAdmin()
+        && request.resource.size < 20 * 1024 * 1024;
+    }
+  }
+}

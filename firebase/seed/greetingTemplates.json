@@ -1,0 +1,1539 @@
+{
+  "do-son-cau-doi": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 40,
+    "name": "Đỏ son câu đối",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/do-son/bg.jpg",
+    "coupletId": "thit-mo-dua-hanh",
+    "elements": [
+      {
+        "key": "coupletLeft",
+        "type": "couplet",
+        "x": 0.12,
+        "y": 0.52,
+        "font": "Pattaya",
+        "size": 0.052,
+        "color": "#F7D27A",
+        "drag": "vertical",
+        "side": "left"
+      },
+      {
+        "key": "coupletRight",
+        "type": "couplet",
+        "x": 0.88,
+        "y": 0.52,
+        "font": "Pattaya",
+        "size": 0.052,
+        "color": "#F7D27A",
+        "drag": "vertical",
+        "side": "right"
+      },
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.4,
+        "font": "DancingScript",
+        "size": 0.1,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Chúc Mừng Năm Mới",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.57,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#F7D27A",
+        "drag": "free",
+        "text": "An khang thịnh vượng",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16",
+    "tags": [
+      "Câu đối",
+      "Thư pháp",
+      "Gửi bố mẹ"
+    ]
+  },
+  "den-long-dem": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 30,
+    "name": "Đèn lồng đêm",
+    "aspect": 0.8,
+    "isPremium": true,
+    "background": "greetings/den-long/bg.jpg",
+    "coupletId": "xuan-sang-phu-quy",
+    "elements": [
+      {
+        "key": "coupletLeft",
+        "type": "couplet",
+        "x": 0.12,
+        "y": 0.52,
+        "font": "Pattaya",
+        "size": 0.052,
+        "color": "#F7D27A",
+        "drag": "vertical",
+        "side": "left"
+      },
+      {
+        "key": "coupletRight",
+        "type": "couplet",
+        "x": 0.88,
+        "y": 0.52,
+        "font": "Pattaya",
+        "size": 0.052,
+        "color": "#F7D27A",
+        "drag": "vertical",
+        "side": "right"
+      },
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.4,
+        "font": "Pattaya",
+        "size": 0.1,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Xuân An Khang",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.57,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#F7D27A",
+        "drag": "free",
+        "text": "An khang thịnh vượng",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16",
+    "tags": [
+      "Câu đối",
+      "Thư pháp"
+    ]
+  },
+  "dao-hong": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 20,
+    "name": "Đào hồng",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/dao-hong/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.4,
+        "font": "Charm",
+        "size": 0.1,
+        "color": "#8E0B1F",
+        "drag": "free",
+        "text": "Vạn Sự Như Ý",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.57,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#8E0B1F",
+        "drag": "free",
+        "text": "An khang thịnh vượng",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#8E0B1F",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16",
+    "tags": [
+      "Thư pháp",
+      "Gửi bố mẹ"
+    ]
+  },
+  "phao-hoa": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 10,
+    "name": "Pháo hoa giao thừa",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/phao-hoa/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.4,
+        "font": "NotoSerifDisplay",
+        "size": 0.1,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Giao Thừa 2027",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.57,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#F7D27A",
+        "drag": "free",
+        "text": "An khang thịnh vượng",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16",
+    "tags": [
+      "Thư pháp"
+    ]
+  },
+  "tet-mai-vang": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 35,
+    "name": "Mai vàng",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/tet-mai-vang/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "ComforterBrush",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Xuân Như Ý",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#F7D27A",
+        "drag": "free",
+        "text": "Vạn sự như ý, tỷ sự như mơ",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Thư pháp",
+      "Gửi bố mẹ"
+    ],
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-li-xi": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 33,
+    "name": "Lì xì đỏ",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/tet-li-xi/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "GreatVibes",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Năm Mới Phát Tài",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "DancingScript",
+        "size": 0.06,
+        "color": "#F7D27A",
+        "drag": "free",
+        "text": "Tiền vô như nước, an khang thịnh vượng",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Thư pháp"
+    ],
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-giay-do": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 31,
+    "name": "Giấy đỏ thư pháp",
+    "aspect": 0.8,
+    "isPremium": true,
+    "background": "greetings/tet-giay-do/bg.jpg",
+    "elements": [
+      {
+        "key": "coupletLeft",
+        "type": "couplet",
+        "x": 0.12,
+        "y": 0.52,
+        "font": "Pattaya",
+        "size": 0.052,
+        "color": "#F7D27A",
+        "drag": "vertical",
+        "side": "left"
+      },
+      {
+        "key": "coupletRight",
+        "type": "couplet",
+        "x": 0.88,
+        "y": 0.52,
+        "font": "Pattaya",
+        "size": 0.052,
+        "color": "#F7D27A",
+        "drag": "vertical",
+        "side": "right"
+      },
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "WaterBrush",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Phúc",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#F7D27A",
+        "drag": "free",
+        "text": "Phúc lộc đầy nhà, xuân sang như ý",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Câu đối",
+      "Thư pháp"
+    ],
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16",
+    "coupletId": "tan-xuan-an-khang"
+  },
+  "gs-cay-thong": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "giang-sinh-2026",
+    "priority": 20,
+    "name": "Cây thông",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/gs-cay-thong/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "GreatVibes",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Merry Christmas",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#F2D27A",
+        "drag": "free",
+        "text": "Giáng sinh an lành, ấm áp bên nhau",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Thư pháp"
+    ],
+    "startAt": "2026-12-15",
+    "endAt": "2026-12-27"
+  },
+  "gs-tuyet": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "giang-sinh-2026",
+    "priority": 10,
+    "name": "Tuyết trắng",
+    "aspect": 0.8,
+    "isPremium": true,
+    "background": "greetings/gs-tuyet/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "PinyonScript",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Giáng Sinh An Lành",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "DancingScript",
+        "size": 0.06,
+        "color": "#F7D27A",
+        "drag": "free",
+        "text": "Chúc cả nhà một mùa đông thật ấm",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Gửi bố mẹ"
+    ],
+    "startAt": "2026-12-15",
+    "endAt": "2026-12-27"
+  },
+  "val-hoa-hong": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "valentine-2027",
+    "priority": 20,
+    "name": "Hoa hồng",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/val-hoa-hong/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "GreatVibes",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Yêu Em",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "DancingScript",
+        "size": 0.06,
+        "color": "#FFD1DC",
+        "drag": "free",
+        "text": "Cảm ơn em đã đến bên anh",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Thư pháp"
+    ],
+    "startAt": "2027-02-08",
+    "endAt": "2027-02-15"
+  },
+  "val-trai-tim": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "valentine-2027",
+    "priority": 10,
+    "name": "Trái tim",
+    "aspect": 0.8,
+    "isPremium": true,
+    "background": "greetings/val-trai-tim/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "AlexBrush",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Mãi Bên Nhau",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#FFD1DC",
+        "drag": "free",
+        "text": "Valentine này và mãi về sau",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Thư pháp"
+    ],
+    "startAt": "2027-02-08",
+    "endAt": "2027-02-15"
+  },
+  "p83-tulip": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-8-3-2027",
+    "priority": 20,
+    "name": "Tulip",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/p83-tulip/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "GreatVibes",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Chúc Mừng 8/3",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#FFD6E0",
+        "drag": "free",
+        "text": "Chúc mẹ luôn khỏe mạnh và rạng rỡ",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Gửi bố mẹ"
+    ],
+    "startAt": "2027-03-01",
+    "endAt": "2027-03-09"
+  },
+  "p83-no-hong": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-8-3-2027",
+    "priority": 10,
+    "name": "Nơ hồng",
+    "aspect": 0.8,
+    "isPremium": true,
+    "background": "greetings/p83-no-hong/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "ImperialScript",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Gửi Nàng",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "DancingScript",
+        "size": 0.06,
+        "color": "#FFD6E0",
+        "drag": "free",
+        "text": "Mãi xinh đẹp và hạnh phúc nhé",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Thư pháp"
+    ],
+    "startAt": "2027-03-01",
+    "endAt": "2027-03-09"
+  },
+  "tn-phuong-do": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tot-nghiep-2027",
+    "priority": 20,
+    "name": "Phượng đỏ",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/tn-phuong-do/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "ComforterBrush",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Tốt Nghiệp Rồi!",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "DancingScript",
+        "size": 0.06,
+        "color": "#FFC9A8",
+        "drag": "free",
+        "text": "Chúc bạn vững bước trên con đường mới",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Thư pháp"
+    ],
+    "startAt": "2027-05-15",
+    "endAt": "2027-07-01"
+  },
+  "tn-mu-tot-nghiep": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tot-nghiep-2027",
+    "priority": 10,
+    "name": "Mũ tốt nghiệp",
+    "aspect": 0.8,
+    "isPremium": true,
+    "background": "greetings/tn-mu-tot-nghiep/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "Pacifico",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Chúc Mừng Tân Cử Nhân",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#FFC9A8",
+        "drag": "free",
+        "text": "Thanh xuân rực rỡ, tương lai rộng mở",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [],
+    "startAt": "2027-05-15",
+    "endAt": "2027-07-01"
+  },
+  "kg-bong-bay": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "khai-giang-2027",
+    "priority": 20,
+    "name": "Bóng bay",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/kg-bong-bay/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "Pacifico",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Năm Học Mới",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "BadScript",
+        "size": 0.06,
+        "color": "#F2C94C",
+        "drag": "free",
+        "text": "Chúc con chăm ngoan, học giỏi",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Gửi bố mẹ"
+    ],
+    "startAt": "2027-08-20",
+    "endAt": "2027-09-06"
+  },
+  "kg-but-chi": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "khai-giang-2027",
+    "priority": 10,
+    "name": "Bút chì",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/kg-but-chi/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "BadScript",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Ngày Đầu Đến Trường",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#F2C94C",
+        "drag": "free",
+        "text": "Con yêu, cố lên nhé!",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [],
+    "startAt": "2027-08-20",
+    "endAt": "2027-09-06"
+  },
+  "tt-trang-ram": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "trung-thu-2027",
+    "priority": 20,
+    "name": "Trăng rằm",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/tt-trang-ram/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "ComforterBrush",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Trung Thu Đoàn Viên",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#FFD56B",
+        "drag": "free",
+        "text": "Trăng tròn, nhà vui, cả nhà sum họp",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Thư pháp",
+      "Gửi bố mẹ"
+    ],
+    "startAt": "2027-09-01",
+    "endAt": "2027-09-16"
+  },
+  "tt-den-ong-sao": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "trung-thu-2027",
+    "priority": 10,
+    "name": "Đèn ông sao",
+    "aspect": 0.8,
+    "isPremium": true,
+    "background": "greetings/tt-den-ong-sao/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "Pacifico",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Vui Tết Trung Thu",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "DancingScript",
+        "size": 0.06,
+        "color": "#FFD56B",
+        "drag": "free",
+        "text": "Chúc bé một đêm rằm thật vui",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [],
+    "startAt": "2027-09-01",
+    "endAt": "2027-09-16"
+  },
+  "p2010-hoa-hong": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-20-10-2027",
+    "priority": 20,
+    "name": "Hoa hồng",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/p2010-hoa-hong/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "GreatVibes",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Chúc Mừng 20/10",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#F4C2C2",
+        "drag": "free",
+        "text": "Gửi mẹ lời cảm ơn và yêu thương",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Gửi bố mẹ"
+    ],
+    "startAt": "2027-10-13",
+    "endAt": "2027-10-21"
+  },
+  "p2010-lavender": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "phu-nu-20-10-2027",
+    "priority": 10,
+    "name": "Oải hương",
+    "aspect": 0.8,
+    "isPremium": true,
+    "background": "greetings/p2010-lavender/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "MsMadi",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Gửi Em",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "DancingScript",
+        "size": 0.06,
+        "color": "#E2D5F7",
+        "drag": "free",
+        "text": "Chúc em luôn xinh đẹp và hạnh phúc",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Thư pháp"
+    ],
+    "startAt": "2027-10-13",
+    "endAt": "2027-10-21"
+  },
+  "ng-bang-den": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "nha-giao-20-11-2027",
+    "priority": 20,
+    "name": "Bảng đen",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/ng-bang-den/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "BadScript",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Tri Ân Thầy Cô",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#F4C542",
+        "drag": "free",
+        "text": "Cảm ơn thầy cô đã dìu dắt chúng em",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Thư pháp"
+    ],
+    "startAt": "2027-11-01",
+    "endAt": "2027-11-21"
+  },
+  "ng-hoa-cuc": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "nha-giao-20-11-2027",
+    "priority": 10,
+    "name": "Hoa cúc",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/ng-hoa-cuc/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "ComforterBrush",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Mừng Ngày 20/11",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "DancingScript",
+        "size": 0.06,
+        "color": "#F4C542",
+        "drag": "free",
+        "text": "Chúc thầy cô luôn mạnh khỏe, hạnh phúc",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [],
+    "startAt": "2027-11-01",
+    "endAt": "2027-11-21"
+  },
+  "sn-banh-kem": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "sinh-nhat",
+    "priority": 20,
+    "name": "Bánh kem",
+    "aspect": 0.8,
+    "isPremium": false,
+    "background": "greetings/sn-banh-kem/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "Pacifico",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Happy Birthday",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "DancingScript",
+        "size": 0.06,
+        "color": "#FFD166",
+        "drag": "free",
+        "text": "Chúc mừng sinh nhật, tuổi mới thật vui",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": []
+  },
+  "sn-confetti": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "sinh-nhat",
+    "priority": 10,
+    "name": "Confetti",
+    "aspect": 0.8,
+    "isPremium": true,
+    "background": "greetings/sn-confetti/bg.jpg",
+    "elements": [
+      {
+        "key": "title",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.42,
+        "font": "GreatVibes",
+        "size": 0.105,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "Sinh Nhật Vui Vẻ",
+        "maxChars": 30
+      },
+      {
+        "key": "wish",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.58,
+        "font": "Charm",
+        "size": 0.06,
+        "color": "#FFD166",
+        "drag": "free",
+        "text": "Thêm tuổi mới, thêm nhiều niềm vui",
+        "maxChars": 40
+      },
+      {
+        "key": "sign",
+        "type": "text",
+        "x": 0.5,
+        "y": 0.84,
+        "font": "NotoSerifDisplay",
+        "size": 0.045,
+        "color": "#FFF3D6",
+        "drag": "free",
+        "text": "",
+        "placeholder": "Gia đình nhà mình",
+        "maxChars": 30
+      }
+    ],
+    "tags": [
+      "Thư pháp"
+    ]
+  }
+}

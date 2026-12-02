@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// ============================================================================
+// Firestore rules của TuKA
+// - App (người dùng) CHỈ ĐỌC nội dung. Không có dữ liệu người dùng trên server.
+// - Chỉ tài khoản có custom claim admin == true được ghi (Console/trang quản trị).
+// - giftStats chỉ Cloud Function (Admin SDK, bỏ qua rules) được ghi.
+// Đổi tên collection: sửa cả lib/core/constants/firestore_paths.dart.
+// ============================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Nội dung công khai: ai cũng đọc được, chỉ admin được ghi.
+    match /{col}/{id} {
+      allow read: if col in [
+        'config', 'occasions', 'videoTemplates', 'greetingTemplates',
+        'couplets', 'wishes', 'fonts', 'musicTracks', 'giftCategories', 'gifts', 'banners'
+      ];
+      allow write: if isAdmin();
+    }
+
+    // Thống kê lượt bấm quà: chỉ admin xem; app không đọc/ghi.
+    match /giftStats/{giftId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+  }
+}

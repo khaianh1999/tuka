@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "913222107739",
+    "project_id": "tuka-1999",
+    "storage_bucket": "tuka-1999.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:913222107739:android:073809a43503698eeb757e",
+        "android_client_info": {
+          "package_name": "vn.tuka.app.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHL5knL7wyk0sGcvT5BTj3VVxoaGvpQ9w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

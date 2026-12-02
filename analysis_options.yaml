@@ -1,0 +1,24 @@
+# Lint để code đồng nhất, dễ bảo trì.
+# Chạy: flutter analyze --no-fatal-infos   (info là gợi ý, không chặn build)
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    missing_required_param: error
+    missing_return: error
+  exclude:
+    - "**/*.g.dart"
+    - "lib/core/firebase/firebase_options_*.dart"
+    - build/**
+    - android/**
+    - ios/**
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_print                  # Dùng AppLogger thay cho print
+    - avoid_dynamic_calls
+    - prefer_const_declarations
+    - prefer_final_locals
+    - prefer_single_quotes
+    - use_build_context_synchronously

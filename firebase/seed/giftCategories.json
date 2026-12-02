@@ -1,0 +1,46 @@
+{
+  "bo-me": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 40,
+    "name": "Bố mẹ"
+  },
+  "ong-ba": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 30,
+    "name": "Ông bà"
+  },
+  "dong-nghiep": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 20,
+    "name": "Đồng nghiệp"
+  },
+  "nguoi-yeu": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 10,
+    "name": "Người yêu"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "thit-mo-dua-hanh": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 30,
+    "name": "Thịt mỡ dưa hành",
+    "first": "Thịt mỡ dưa hành câu đối đỏ",
+    "second": "Cây nêu tràng pháo bánh chưng xanh",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "xuan-sang-phu-quy": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 20,
+    "name": "Xuân sang phú quý",
+    "first": "Xuân sang phú quý ngập tràn",
+    "second": "Tết đến an khang thịnh vượng",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "nam-moi-binh-an": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 10,
+    "name": "Năm mới bình an",
+    "first": "Năm mới bình an như ý",
+    "second": "Xuân sang hạnh phúc tràn đầy",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tan-xuan-an-khang": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 8,
+    "name": "Tân xuân an khang",
+    "first": "Xuân an khang đức tài như ý",
+    "second": "Niên thịnh vượng phúc lộc vô biên",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "tet-den-tram-nha": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 7,
+    "name": "Tết đến trăm nhà",
+    "first": "Tết đến trăm nhà thêm hạnh phúc",
+    "second": "Xuân về vạn nẻo rộn niềm vui",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "mai-vang-dao-hong": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 6,
+    "name": "Mai vàng đào hồng",
+    "first": "Mai vàng nở rộ đón xuân sang",
+    "second": "Đào hồng khoe sắc mừng năm mới",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "gia-dinh-sum-vay": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 5,
+    "name": "Gia đình sum vầy",
+    "first": "Gia đình hạnh phúc xuân viên mãn",
+    "second": "Con cháu sum vầy Tết an vui",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  },
+  "nam-mui-phuc-loc": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "occasion": "tet-2027",
+    "priority": 4,
+    "name": "Năm Mùi phúc lộc",
+    "first": "Năm Mùi phúc lộc đầy nhà",
+    "second": "Xuân mới an khang khắp chốn",
+    "startAt": "2026-11-01",
+    "endAt": "2027-02-16"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "FLAVOR": "dev",
+  "APP_NAME": "TuKA Dev",
+  "LOG_LEVEL": "verbose",
+  "ENABLE_DEBUG_PANEL": "true",
+  "IS_TESTER_BUILD": "true",
+  "FIREBASE_REGION": "asia-southeast1",
+  "GIFT_REDIRECT_BASE_URL": "",
+  "ANDROID_STORE_URL": "https://play.google.com/store/apps/details?id=vn.tuka.app.dev",
+  "IOS_STORE_URL": "https://apps.apple.com/app/id0000000000",
+  "ADMOB_REWARDED_ANDROID": "ca-app-pub-3940256099942544/5224354917",
+  "ADMOB_REWARDED_IOS": "ca-app-pub-3940256099942544/1712485313",
+  "ADMOB_INTERSTITIAL_ANDROID": "ca-app-pub-3940256099942544/1033173712",
+  "ADMOB_INTERSTITIAL_IOS": "ca-app-pub-3940256099942544/4411468910",
+  "IAP_TET_SEASON_ID": "tuka_tet_2027",
+  "IAP_YEARLY_ID": "tuka_yearly",
+  "VIDEO_MAX_SECONDS": "45",
+  "VIDEO_WIDTH": "720",
+  "VIDEO_HEIGHT": "1280",
+  "CARD_EXPORT_WIDTH": "1080",
+  "CARD_EXPORT_HEIGHT": "1350"
+}

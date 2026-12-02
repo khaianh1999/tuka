@@ -1,0 +1,157 @@
+// ============================================================================
+// CardCanvas – vẽ một tấm thiệp từ GreetingTemplate + trạng thái chỉnh sửa
+// ----------------------------------------------------------------------------
+// Dùng cho cả thumbnail (editable: false) và màn sửa (editable: true).
+// Vị trí lưu theo tỷ lệ 0..1 nên vẽ đúng ở mọi kích thước khung.
+// Kéo: GestureDetector.onPanUpdate -> delta pixel / kích thước khung -> tỷ lệ.
+// ============================================================================
+
+import 'package:flutter/material.dart';
+
+import '../../../../core/widgets/storage_image.dart';
+import '../../application/card_editor_controller.dart';
+import '../../domain/greeting_models.dart';
+import 'couplet_banner.dart';
+
+class CardCanvas extends StatelessWidget {
+  const CardCanvas({
+    super.key,
+    required this.state,
+    required this.couplet,
+    this.editable = false,
+    this.onSelect,
+    this.onDrag,
+    this.onDragEnd,
+  });
+
+  final CardEditorState state;
+  final Couplet? couplet;
+  final bool editable;
+  final void Function(String key)? onSelect;
+  final void Function(String key, double dx, double dy)? onDrag;
+  final VoidCallback? onDragEnd;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = state.template;
+    return AspectRatio(
+      aspectRatio: t.aspect,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final w = box.maxWidth;
+          final h = box.maxHeight;
+          final showUi = editable && !state.exporting;
+
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(showUi ? 16 : 0),
+            child: Stack(
+              children: [
+                Positioned.fill(child: StorageImage(t.background)),
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: Container(
+                      margin: EdgeInsets.all(w * 0.03),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: const Color(0x8CE8B931)),
+                        borderRadius: BorderRadius.circular(w * 0.03),
+                      ),
+                    ),
+                  ),
+                ),
+                if (showUi && state.snapping)
+                  Positioned(
+                    left: w / 2,
+                    top: 0,
+                    bottom: 0,
+                    child: Container(width: 1, color: const Color(0xB3FFF3D6)),
+                  ),
+                for (final spec in t.elements)
+                  _positioned(spec, w, h, showUi),
+                Positioned(
+                  right: w * 0.05,
+                  bottom: w * 0.04,
+                  child: Text(
+                    'TuKA',
+                    style: TextStyle(
+                      fontFamily: 'NotoSerifDisplay',
+                      fontSize: w * 0.03,
+                      color: const Color(0xB3FFF3D6),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _positioned(CardElementSpec spec, double w, double h, bool showUi) {
+    final el = state.elements[spec.key];
+    if (el == null) return const SizedBox.shrink();
+    final selected = showUi &&
+        (state.selectedKey == spec.key ||
+            (state.isCoupletSelected && spec.type == CardElementType.couplet));
+
+    final Widget content;
+    if (spec.type == CardElementType.couplet) {
+      final line = spec.isRightSide ? couplet?.first : couplet?.second;
+      content = CoupletBanner(
+        line: line ?? '',
+        fontFamily: el.font,
+        fontSize: spec.size * w,
+        color: spec.color,
+        width: w * 0.14,
+      );
+    } else {
+      final empty = el.text.trim().isEmpty;
+      content = ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: w * 0.62),
+        child: Text(
+          empty ? (showUi ? spec.placeholder : '') : el.text,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontFamily: el.font,
+            fontSize: spec.size * w,
+            height: 1.12,
+            color: empty ? spec.color.withValues(alpha: 0.5) : spec.color,
+            shadows: const [Shadow(blurRadius: 10, color: Color(0x73000000))],
+          ),
+        ),
+      );
+    }
+
+    final decorated = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+      decoration: BoxDecoration(
+        border: selected ? Border.all(color: const Color(0xF2FFF3D6), width: 1.2) : null,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: content,
+    );
+
+    return Positioned(
+      left: el.pos.x * w,
+      top: el.pos.y * h,
+      child: FractionalTranslation(
+        translation: const Offset(-0.5, -0.5),
+        child: editable
+            ? Semantics(
+                label: spec.type == CardElementType.couplet
+                    ? 'Câu đối, kéo lên xuống để di chuyển'
+                    : 'Chữ, kéo để di chuyển, chạm để sửa',
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => onSelect?.call(spec.key),
+                  onPanStart: (_) => onSelect?.call(spec.key),
+                  onPanUpdate: (d) => onDrag?.call(spec.key, d.delta.dx / w, d.delta.dy / h),
+                  onPanEnd: (_) => onDragEnd?.call(),
+                  child: decorated,
+                ),
+              )
+            : decorated,
+      ),
+    );
+  }
+}

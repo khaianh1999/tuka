@@ -1,0 +1,32 @@
+{
+  "xuan-sum-vay": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 20,
+    "name": "Xuân sum vầy",
+    "artist": "Đàn tranh, sáo",
+    "file": "music/xuan-sum-vay.m4a",
+    "seconds": 45,
+    "license": "[SỐ HỢP ĐỒNG / GIẤY PHÉP]"
+  },
+  "am-ap-dau-nam": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 10,
+    "name": "Ấm áp đầu năm",
+    "artist": "Piano nhẹ",
+    "file": "music/am-ap-dau-nam.m4a",
+    "seconds": 50,
+    "license": "[SỐ HỢP ĐỒNG / GIẤY PHÉP]"
+  }
+}

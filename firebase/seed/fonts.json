@@ -1,0 +1,212 @@
+{
+  "dancing-script": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 40,
+    "family": "DancingScript",
+    "label": "Mềm mại",
+    "file": "fonts/DancingScript-Variable.ttf",
+    "license": "OFL"
+  },
+  "pattaya": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 30,
+    "family": "Pattaya",
+    "label": "Đậm nét",
+    "file": "fonts/Pattaya-Regular.ttf",
+    "license": "OFL"
+  },
+  "charm": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 20,
+    "family": "Charm",
+    "label": "Thanh",
+    "file": "fonts/Charm-Regular.ttf",
+    "license": "OFL"
+  },
+  "noto-serif": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 10,
+    "family": "NotoSerifDisplay",
+    "label": "Trang trọng",
+    "file": "",
+    "license": "OFL (đóng gói sẵn)"
+  },
+  "great-vibes": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 35,
+    "family": "GreatVibes",
+    "label": "Bay bổng",
+    "file": "fonts/GreatVibes-Regular.ttf",
+    "license": "OFL"
+  },
+  "comforter-brush": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 33,
+    "family": "ComforterBrush",
+    "label": "Bút lông",
+    "file": "fonts/ComforterBrush-Regular.ttf",
+    "license": "OFL"
+  },
+  "water-brush": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 31,
+    "family": "WaterBrush",
+    "label": "Thủy mặc",
+    "file": "fonts/WaterBrush-Regular.ttf",
+    "license": "OFL"
+  },
+  "alex-brush": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 29,
+    "family": "AlexBrush",
+    "label": "Bút mềm",
+    "file": "fonts/AlexBrush-Regular.ttf",
+    "license": "OFL"
+  },
+  "pinyon-script": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 27,
+    "family": "PinyonScript",
+    "label": "Cổ điển",
+    "file": "fonts/PinyonScript-Regular.ttf",
+    "license": "OFL"
+  },
+  "imperial-script": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 25,
+    "family": "ImperialScript",
+    "label": "Hoàng gia",
+    "file": "fonts/ImperialScript-Regular.ttf",
+    "license": "OFL"
+  },
+  "ms-madi": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 23,
+    "family": "MsMadi",
+    "label": "Thanh lịch",
+    "file": "fonts/MsMadi-Regular.ttf",
+    "license": "OFL"
+  },
+  "moon-dance": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 21,
+    "family": "MoonDance",
+    "label": "Mảnh mai",
+    "file": "fonts/MoonDance-Regular.ttf",
+    "license": "OFL"
+  },
+  "charmonman": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 19,
+    "family": "Charmonman",
+    "label": "Nét thanh",
+    "file": "fonts/Charmonman-Regular.ttf",
+    "license": "OFL"
+  },
+  "bad-script": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 17,
+    "family": "BadScript",
+    "label": "Viết tay",
+    "file": "fonts/BadScript-Regular.ttf",
+    "license": "OFL"
+  },
+  "pacifico": {
+    "enabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "minAppVersion": "1.0.0",
+    "audience": "all",
+    "priority": 15,
+    "family": "Pacifico",
+    "label": "Tròn vui",
+    "file": "fonts/Pacifico-Regular.ttf",
+    "license": "OFL"
+  }
+}
