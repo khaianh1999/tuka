@@ -142,3 +142,9 @@ final accentColorProvider = Provider<Color>(
   (ref) => ref.watch(activeOccasionProvider)?.accent ?? AppColors.gold,
   name: 'accentColorProvider',
 );
+
+/// Màu nền chính cho ThemeData theo dịp lễ (vd Trung thu đêm xanh, Giáng sinh xanh thông).
+final backgroundColorProvider = Provider<Color>(
+  (ref) => ref.watch(activeOccasionProvider)?.background ?? AppColors.lacquer,
+  name: 'backgroundColorProvider',
+);

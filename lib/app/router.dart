@@ -18,6 +18,7 @@ import '../features/debug/debug_panel_screen.dart';
 import '../features/greeting_card/presentation/card_editor_screen.dart';
 import '../features/greeting_card/presentation/card_gallery_screen.dart';
 import '../features/home/home_shell.dart';
+import '../features/legal/legal_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/onboarding/photo_permission_screen.dart';
 import '../features/photo_picker/presentation/photo_picker_screen.dart';
@@ -90,6 +91,14 @@ final routerProvider = Provider<GoRouter>(
         GoRoute(path: Routes.paywall, builder: (_, __) => const PaywallScreen()),
         GoRoute(path: Routes.settings, builder: (_, __) => const SettingsScreen()),
         GoRoute(path: Routes.debug, builder: (_, __) => const DebugPanelScreen()),
+        GoRoute(
+          path: Routes.privacy,
+          builder: (_, __) => const LegalScreen(docType: LegalDocType.privacy),
+        ),
+        GoRoute(
+          path: Routes.terms,
+          builder: (_, __) => const LegalScreen(docType: LegalDocType.terms),
+        ),
       ],
     );
   },

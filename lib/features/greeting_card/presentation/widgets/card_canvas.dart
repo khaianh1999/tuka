@@ -19,7 +19,9 @@ class CardCanvas extends StatelessWidget {
     required this.state,
     required this.couplet,
     this.editable = false,
+    this.showWatermark = true,
     this.onSelect,
+    this.onDoubleTapText,
     this.onDrag,
     this.onDragEnd,
   });
@@ -27,7 +29,9 @@ class CardCanvas extends StatelessWidget {
   final CardEditorState state;
   final Couplet? couplet;
   final bool editable;
+  final bool showWatermark;
   final void Function(String key)? onSelect;
+  final VoidCallback? onDoubleTapText;
   final void Function(String key, double dx, double dy)? onDrag;
   final VoidCallback? onDragEnd;
 
@@ -46,7 +50,7 @@ class CardCanvas extends StatelessWidget {
             borderRadius: BorderRadius.circular(showUi ? 16 : 0),
             child: Stack(
               children: [
-                Positioned.fill(child: StorageImage(t.background)),
+                Positioned.fill(child: StorageImage(state.effectiveBackground)),
                 Positioned.fill(
                   child: IgnorePointer(
                     child: Container(
@@ -58,6 +62,26 @@ class CardCanvas extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (state.showYear && state.yearText.isNotEmpty)
+                  Positioned(
+                    top: h * 0.08,
+                    left: w * 0.1,
+                    right: w * 0.1,
+                    child: IgnorePointer(
+                      child: Text(
+                        state.yearText,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: 'NotoSerifDisplay',
+                          fontSize: w * 0.036,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: w * 0.005,
+                          color: const Color(0xE6F7D27A),
+                          shadows: const [Shadow(blurRadius: 8, color: Color(0x80000000))],
+                        ),
+                      ),
+                    ),
+                  ),
                 if (showUi && state.snapping)
                   Positioned(
                     left: w / 2,
@@ -67,18 +91,19 @@ class CardCanvas extends StatelessWidget {
                   ),
                 for (final spec in t.elements)
                   _positioned(spec, w, h, showUi),
-                Positioned(
-                  right: w * 0.05,
-                  bottom: w * 0.04,
-                  child: Text(
-                    'TuKA',
-                    style: TextStyle(
-                      fontFamily: 'NotoSerifDisplay',
-                      fontSize: w * 0.03,
-                      color: const Color(0xB3FFF3D6),
+                if (showWatermark)
+                  Positioned(
+                    right: w * 0.05,
+                    bottom: w * 0.04,
+                    child: Text(
+                      'TuKA',
+                      style: TextStyle(
+                        fontFamily: 'NotoSerifDisplay',
+                        fontSize: w * 0.03,
+                        color: const Color(0xB3FFF3D6),
+                      ),
                     ),
                   ),
-                ),
               ],
             ),
           );
@@ -96,13 +121,15 @@ class CardCanvas extends StatelessWidget {
 
     final Widget content;
     if (spec.type == CardElementType.couplet) {
-      final line = spec.isRightSide ? couplet?.first : couplet?.second;
+      final line = spec.isRightSide
+          ? (state.customCoupletFirst ?? couplet?.first)
+          : (state.customCoupletSecond ?? couplet?.second);
       content = CoupletBanner(
         line: line ?? '',
         fontFamily: el.font,
-        fontSize: spec.size * w,
+        fontSize: spec.size * w * el.scale,
         color: spec.color,
-        width: w * 0.14,
+        width: w * 0.14 * el.scale.clamp(0.85, 1.3),
       );
     } else {
       final empty = el.text.trim().isEmpty;
@@ -113,7 +140,7 @@ class CardCanvas extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: el.font,
-            fontSize: spec.size * w,
+            fontSize: spec.size * w * el.scale,
             height: 1.12,
             color: empty ? spec.color.withValues(alpha: 0.5) : spec.color,
             shadows: const [Shadow(blurRadius: 10, color: Color(0x73000000))],
@@ -144,6 +171,12 @@ class CardCanvas extends StatelessWidget {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => onSelect?.call(spec.key),
+                  onDoubleTap: spec.type == CardElementType.text
+                      ? () {
+                          onSelect?.call(spec.key);
+                          onDoubleTapText?.call();
+                        }
+                      : null,
                   onPanStart: (_) => onSelect?.call(spec.key),
                   onPanUpdate: (d) => onDrag?.call(spec.key, d.delta.dx / w, d.delta.dy / h),
                   onPanEnd: (_) => onDragEnd?.call(),

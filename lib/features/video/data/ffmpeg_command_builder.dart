@@ -60,6 +60,23 @@ class SlideshowSpec {
   final int fps;
   final String bitrate;
 
+  SlideshowSpec copyWith({String? encoder}) => SlideshowSpec(
+        photoPaths: photoPaths,
+        outputPath: outputPath,
+        width: width,
+        height: height,
+        secondsPerPhoto: secondsPerPhoto,
+        transitionSeconds: transitionSeconds,
+        transition: transition,
+        encoder: encoder ?? this.encoder,
+        textOverlayPath: textOverlayPath,
+        frameOverlayPath: frameOverlayPath,
+        watermarkOverlayPath: watermarkOverlayPath,
+        musicPath: musicPath,
+        fps: fps,
+        bitrate: bitrate,
+      );
+
   double get totalSeconds =>
       photoPaths.length * secondsPerPhoto -
       (photoPaths.length - 1) * transitionSeconds;
@@ -156,6 +173,7 @@ abstract final class FfmpegCommandBuilder {
     // ---- Mã hóa đầu ra -----------------------------------------------------
     args.addAll([
       '-c:v', s.encoder,
+      if (s.encoder == 'libx264') ...['-preset', 'veryfast', '-pix_fmt', 'yuv420p'],
       '-b:v', s.bitrate,
       '-r', '${s.fps}',
       '-t', _f(total),

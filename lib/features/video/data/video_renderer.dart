@@ -5,9 +5,14 @@
 // đồng của FFmpegKit). Khi chuyển sang Media3 (Android) / AVFoundation (iOS),
 // chỉ cần viết class mới implement VideoRenderer, không sửa màn hình nào.
 //
+// Dự phòng encoder:
+//   Một số thiết bị hoặc máy ảo Android có `h264_mediacodec` trả về code=0
+//   nhưng rớt toàn bộ frame (file mp4 chỉ ~262 bytes). Khi phát hiện file < 10KB
+//   hoặc mã trả về != 0, renderer tự thử lần lượt `libx264` rồi `mpeg4`.
+//
 // Debug:
 //   - Câu lệnh FFmpeg đầy đủ được log ở mức debug (copy chạy thử trên máy tính).
-//   - Log của FFmpeg được gom lại; lỗi thì 40 dòng cuối được đính kèm log lỗi.
+//   - Log của FFmpeg được gom lại; lỗi thì 20 dòng cuối được đính kèm log lỗi.
 //   - Thời gian dựng được log để so sánh giữa các dòng máy.
 // ============================================================================
 
@@ -22,10 +27,25 @@ import '../../../core/errors/app_exception.dart';
 import '../../../core/logging/app_logger.dart';
 import 'ffmpeg_command_builder.dart';
 
+/// Kích thước tối thiểu để coi một file mp4 là hợp lệ (10 KB).
+const int minValidVideoBytes = 10 * 1024;
+
+/// Danh sách encoder theo thứ tự ưu tiên, không trùng lặp.
+List<String> fallbackEncodersFor(String primary) {
+  final result = <String>[];
+  for (final e in [primary, 'libx264', 'mpeg4']) {
+    if (e.isNotEmpty && !result.contains(e)) result.add(e);
+  }
+  return result;
+}
+
 /// Tiến độ 0..1 và kết quả cuối.
 typedef ProgressCallback = void Function(double progress);
 
 abstract interface class VideoRenderer {
+  /// Encoder đã tạo ra file thành công ở lần dựng gần nhất.
+  String? get lastUsedEncoder;
+
   /// Dựng video theo [spec], trả về file mp4. Ném [AppException] khi lỗi.
   Future<File> render(SlideshowSpec spec, {ProgressCallback? onProgress});
 
@@ -36,11 +56,51 @@ abstract interface class VideoRenderer {
 class FfmpegVideoRenderer implements VideoRenderer {
   final _log = AppLogger.tag('FFmpeg');
   int? _sessionId;
+  String? _lastUsedEncoder;
+
+  @override
+  String? get lastUsedEncoder => _lastUsedEncoder;
 
   @override
   Future<File> render(SlideshowSpec spec, {ProgressCallback? onProgress}) async {
+    _lastUsedEncoder = null;
+    final encoders = fallbackEncodersFor(spec.encoder);
+    Object? lastCause;
+
+    for (final encoder in encoders) {
+      final attemptSpec =
+          encoder == spec.encoder ? spec : spec.copyWith(encoder: encoder);
+      try {
+        final out = await _runSingle(attemptSpec, onProgress: onProgress);
+        final size = out.existsSync() ? out.lengthSync() : 0;
+        if (size >= minValidVideoBytes) {
+          _lastUsedEncoder = encoder;
+          _log.i('Dựng video thành công với $encoder (${(size / 1024).round()} KB)');
+          return out;
+        }
+        _log.w('Encoder $encoder ra file không hợp lệ ($size bytes), thử bộ mã hóa dự phòng...');
+        lastCause = 'encoder $encoder produced invalid file ($size bytes)';
+        if (out.existsSync()) out.deleteSync();
+      } on AppException catch (e) {
+        if (e.code == 'render_cancel') rethrow;
+        lastCause = e.cause ?? e.userMessage;
+        _deletePartial(attemptSpec.outputPath);
+      }
+    }
+
+    throw AppException(
+      ErrorCodes.renderFailed,
+      'Không dựng được video trên máy này. Thử giảm số ảnh nhé.',
+      cause: lastCause ?? 'all encoders failed',
+    );
+  }
+
+  Future<File> _runSingle(
+    SlideshowSpec spec, {
+    ProgressCallback? onProgress,
+  }) async {
     final args = FfmpegCommandBuilder.build(spec);
-    _log.d(FfmpegCommandBuilder.debugString(spec));
+    _log.d('[${spec.encoder}] ${FfmpegCommandBuilder.debugString(spec)}');
 
     final totalMs = spec.totalSeconds * 1000;
     final logs = <String>[];
@@ -51,19 +111,19 @@ class FfmpegVideoRenderer implements VideoRenderer {
       args,
       (session) async {
         final code = await session.getReturnCode();
-        _log.i('Kết thúc sau ${sw.elapsed.inMilliseconds}ms, code=$code');
+        _log.i('[${spec.encoder}] Kết thúc sau ${sw.elapsed.inMilliseconds}ms, code=$code');
         if (ReturnCode.isSuccess(code)) {
           done.complete(File(spec.outputPath));
         } else if (ReturnCode.isCancel(code)) {
           done.completeError(const AppException('render_cancel', 'Đã hủy dựng video.'));
         } else {
-          final tail = logs.length > 40 ? logs.sublist(logs.length - 40) : logs;
-          _log.e('FFmpeg lỗi:\n${tail.join()}');
+          final tail = logs.length > 20 ? logs.sublist(logs.length - 20) : logs;
+          _log.e('FFmpeg (${spec.encoder}) lỗi:\n${tail.join()}');
           done.completeError(
             AppException(
               ErrorCodes.renderFailed,
               'Không dựng được video trên máy này. Thử giảm số ảnh nhé.',
-              cause: 'ffmpeg return code $code',
+              cause: 'ffmpeg (${spec.encoder}) return code $code',
             ),
           );
         }
@@ -77,6 +137,15 @@ class FfmpegVideoRenderer implements VideoRenderer {
     );
     _sessionId = session.getSessionId();
     return done.future;
+  }
+
+  void _deletePartial(String path) {
+    final f = File(path);
+    if (f.existsSync()) {
+      try {
+        f.deleteSync();
+      } catch (_) {}
+    }
   }
 
   @override

@@ -144,6 +144,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                   onTap: () => PhotoManager.openSetting(),
                 ),
                 const _Row(label: 'Dữ liệu của bạn', value: 'Không rời máy'),
+                _Row(
+                  label: 'Chính sách quyền riêng tư',
+                  onTap: () => context.push(Routes.privacy),
+                ),
               ],
             ),
 
@@ -154,6 +158,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                 _Row(
                   label: 'Khôi phục giao dịch',
                   onTap: () => ref.read(purchaseProvider.notifier).restore(),
+                ),
+                _Row(
+                  label: 'Điều khoản sử dụng',
+                  onTap: () => context.push(Routes.terms),
                 ),
                 _Row(
                   label: 'Phiên bản',

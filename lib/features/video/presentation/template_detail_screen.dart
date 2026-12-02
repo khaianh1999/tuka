@@ -172,25 +172,28 @@ class _HeroFade extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-        height: height,
-        width: double.infinity,
-        child: const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color(0x73120807),
-                Color(0x00120807),
-                Color(0x00120807),
-                AppColors.lacquer,
-              ],
-              stops: [0, 0.25, 0.6, 1],
-            ),
+  Widget build(BuildContext context) {
+    final bg = Theme.of(context).scaffoldBackgroundColor;
+    return SizedBox(
+      height: height,
+      width: double.infinity,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              bg.withValues(alpha: 0.45),
+              bg.withValues(alpha: 0),
+              bg.withValues(alpha: 0),
+              bg,
+            ],
+            stops: const [0, 0.25, 0.6, 1],
           ),
         ),
-      );
+      ),
+    );
+  }
 }
 
 /// Nút tròn 44 kính mờ trên ảnh (thiết kế: nền lacquer 40%, blur 16, viền ivory 18%).

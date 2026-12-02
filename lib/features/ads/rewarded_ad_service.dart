@@ -13,6 +13,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+import '../../core/analytics/app_analytics.dart';
 import '../../core/config/app_config.dart';
 import '../../core/errors/app_exception.dart';
 import '../../core/logging/app_logger.dart';
@@ -94,6 +95,7 @@ class RewardedAdService {
     await ad.show(onUserEarnedReward: (_, reward) {
       earned = true;
       _log.d('Nhận thưởng ${reward.amount} ${reward.type}');
+      unawaited(AppAnalytics.rewardedAdCompleted());
     });
     return result.future;
   }

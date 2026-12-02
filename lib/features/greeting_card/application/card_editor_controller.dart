@@ -23,14 +23,30 @@ const kCoupletSelection = '__couplet__';
 
 @immutable
 class ElementState {
-  const ElementState({required this.text, required this.pos, required this.font});
+  const ElementState({
+    required this.text,
+    required this.pos,
+    required this.font,
+    this.scale = 1.0,
+  });
 
   final String text;
   final CardPosition pos;
   final String font;
+  final double scale;
 
-  ElementState copyWith({String? text, CardPosition? pos, String? font}) =>
-      ElementState(text: text ?? this.text, pos: pos ?? this.pos, font: font ?? this.font);
+  ElementState copyWith({
+    String? text,
+    CardPosition? pos,
+    String? font,
+    double? scale,
+  }) =>
+      ElementState(
+        text: text ?? this.text,
+        pos: pos ?? this.pos,
+        font: font ?? this.font,
+        scale: scale ?? this.scale,
+      );
 }
 
 @immutable
@@ -40,6 +56,11 @@ class CardEditorState {
     required this.elements,
     required this.selectedKey,
     this.coupletId,
+    this.backgroundOverride,
+    this.customCoupletFirst,
+    this.customCoupletSecond,
+    this.showYear = false,
+    this.yearText = 'Xuân Đinh Mùi 2027',
     this.snapping = false,
     this.exporting = false,
   });
@@ -50,12 +71,19 @@ class CardEditorState {
   /// key của phần tử đang chọn, hoặc [kCoupletSelection].
   final String? selectedKey;
   final String? coupletId;
+  final String? backgroundOverride;
+  final String? customCoupletFirst;
+  final String? customCoupletSecond;
+  final bool showYear;
+  final String yearText;
 
   /// Đang hút vào đường giữa -> vẽ vạch dẫn.
   final bool snapping;
 
   /// Đang chụp ảnh xuất -> ẩn viền chọn và vạch dẫn.
   final bool exporting;
+
+  String get effectiveBackground => backgroundOverride ?? template.background;
 
   CardElementSpec? get selectedSpec {
     for (final e in template.elements) {
@@ -70,6 +98,12 @@ class CardEditorState {
     Map<String, ElementState>? elements,
     String? selectedKey,
     String? coupletId,
+    String? backgroundOverride,
+    String? customCoupletFirst,
+    String? customCoupletSecond,
+    bool clearCustomCouplet = false,
+    bool? showYear,
+    String? yearText,
     bool? snapping,
     bool? exporting,
   }) =>
@@ -78,6 +112,13 @@ class CardEditorState {
         elements: elements ?? this.elements,
         selectedKey: selectedKey ?? this.selectedKey,
         coupletId: coupletId ?? this.coupletId,
+        backgroundOverride: backgroundOverride ?? this.backgroundOverride,
+        customCoupletFirst:
+            clearCustomCouplet ? null : (customCoupletFirst ?? this.customCoupletFirst),
+        customCoupletSecond:
+            clearCustomCouplet ? null : (customCoupletSecond ?? this.customCoupletSecond),
+        showYear: showYear ?? this.showYear,
+        yearText: yearText ?? this.yearText,
         snapping: snapping ?? this.snapping,
         exporting: exporting ?? this.exporting,
       );
@@ -171,7 +212,60 @@ class CardEditorController extends AutoDisposeFamilyNotifier<CardEditorState?, S
     final s = state;
     if (s == null) return;
     _log.d('Đổi câu đối -> $id');
-    state = s.copyWith(coupletId: id);
+    state = s.copyWith(coupletId: id, clearCustomCouplet: true);
+  }
+
+  void setCustomCouplet({String? first, String? second}) {
+    final s = state;
+    if (s == null) return;
+    state = s.copyWith(
+      customCoupletFirst: first ?? s.customCoupletFirst,
+      customCoupletSecond: second ?? s.customCoupletSecond,
+    );
+  }
+
+  void setScale(double scale) {
+    final s = state;
+    if (s == null) return;
+    final clamped = scale.clamp(0.65, 1.6).toDouble();
+    final keys = s.isCoupletSelected
+        ? s.template.elements
+            .where((e) => e.type == CardElementType.couplet)
+            .map((e) => e.key)
+        : [if (s.selectedKey != null) s.selectedKey!];
+    final next = {...s.elements};
+    for (final k in keys) {
+      final el = next[k];
+      if (el != null) next[k] = el.copyWith(scale: clamped);
+    }
+    state = s.copyWith(elements: next);
+  }
+
+  void adjustScale(double delta) {
+    final s = state;
+    if (s == null) return;
+    final current = s.isCoupletSelected
+        ? s.elements.entries
+                .where((e) => s.template.elements
+                    .any((x) => x.key == e.key && x.type == CardElementType.couplet))
+                .map((e) => e.value.scale)
+                .firstOrNull ??
+            1.0
+        : (s.selectedKey == null ? 1.0 : (s.elements[s.selectedKey]?.scale ?? 1.0));
+    setScale(current + delta);
+  }
+
+  void setBackground(String path) {
+    final s = state;
+    if (s == null) return;
+    _log.d('Đổi nền thiệp -> $path');
+    state = s.copyWith(backgroundOverride: path);
+  }
+
+  void toggleYear() {
+    final s = state;
+    if (s == null) return;
+    state = s.copyWith(showYear: !s.showYear);
   }
 
   void setExporting(bool v) {
@@ -183,11 +277,11 @@ class CardEditorController extends AutoDisposeFamilyNotifier<CardEditorState?, S
     final s = state;
     if (s == null) return;
     final fresh = _initial(s.template);
-    // Giữ chữ người dùng đã sửa và font đã chọn, chỉ trả vị trí về gốc.
+    // Giữ chữ người dùng đã sửa và font đã chọn, trả vị trí & cỡ về gốc.
     state = s.copyWith(
       elements: {
         for (final e in s.elements.entries)
-          e.key: e.value.copyWith(pos: fresh[e.key]!.pos),
+          e.key: e.value.copyWith(pos: fresh[e.key]!.pos, scale: 1.0),
       },
       snapping: false,
     );

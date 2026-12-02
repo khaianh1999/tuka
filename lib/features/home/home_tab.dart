@@ -16,6 +16,7 @@ import '../../core/config/app_config.dart';
 import '../../core/widgets/primary_button.dart';
 import '../../core/widgets/storage_image.dart';
 import '../../core/widgets/tuka_wordmark.dart';
+import '../banners/presentation/banner_slot.dart';
 import '../occasions/occasion.dart';
 import '../remote_config/data/remote_config_repository.dart';
 import '../remote_config/domain/remote_app_config.dart';
@@ -41,6 +42,7 @@ class HomeTab extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final days = occasion?.daysLeft(ref.watch(appNowProvider));
     final accent = Theme.of(context).colorScheme.primary;
+    final bg = Theme.of(context).scaffoldBackgroundColor;
     // "Tết" -> "Tạo video Tết", "Thiệp chúc Tết", "Mẫu cho Tết".
     final short = occasion?.shortName ?? '';
     String withShort(String base) => short.isEmpty ? base : '$base $short';
@@ -54,13 +56,13 @@ class HomeTab extends ConsumerWidget {
               fit: StackFit.expand,
               children: [
                 if (occasion?.heroImage != null) StorageImage(occasion!.heroImage!),
-                const DecoratedBox(
+                DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Color(0x8C120807), Color(0x00120807), AppColors.lacquer],
-                      stops: [0, 0.3, 1],
+                      colors: [bg.withValues(alpha: 0.55), bg.withValues(alpha: 0), bg],
+                      stops: const [0, 0.3, 1],
                     ),
                   ),
                 ),
@@ -132,6 +134,12 @@ class HomeTab extends ConsumerWidget {
                 ],
               ],
             ),
+          ),
+        ),
+        const SliverToBoxAdapter(
+          child: BannerSlot(
+            placement: 'home',
+            padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
           ),
         ),
         SliverPadding(

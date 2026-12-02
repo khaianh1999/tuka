@@ -15,9 +15,13 @@ import 'package:go_router/go_router.dart';
 import '../../../app/routes.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../core/analytics/app_analytics.dart';
 import '../../../core/errors/app_exception.dart';
 import '../../../core/logging/app_logger.dart';
 import '../../../core/widgets/primary_button.dart';
+import '../../../core/widgets/storage_image.dart';
+import '../../my_creations/data/creations_repository.dart';
+import '../../premium/data/purchase_service.dart';
 import '../application/card_editor_controller.dart';
 import '../data/card_exporter.dart';
 import '../data/font_service.dart';
@@ -38,7 +42,11 @@ class _CardEditorScreenState extends ConsumerState<CardEditorScreen> {
   static final _log = AppLogger.tag('CardEditorScreen');
   final _boundary = GlobalKey();
   final _textCtrl = TextEditingController();
+  final _textFocus = FocusNode();
+  final _coupletRightCtrl = TextEditingController();
+  final _coupletLeftCtrl = TextEditingController();
   bool _saving = false;
+  bool _editingCustomCouplet = false;
 
   @override
   void initState() {
@@ -64,16 +72,34 @@ class _CardEditorScreenState extends ConsumerState<CardEditorScreen> {
   @override
   void dispose() {
     _textCtrl.dispose();
+    _textFocus.dispose();
+    _coupletRightCtrl.dispose();
+    _coupletLeftCtrl.dispose();
     super.dispose();
   }
 
   Future<void> _save() async {
     final ctrl = ref.read(cardEditorProvider(widget.templateId).notifier);
+    final st = ref.read(cardEditorProvider(widget.templateId));
+    final isVip = ref.read(isVipProvider);
     setState(() => _saving = true);
     ctrl.setExporting(true);
     await WidgetsBinding.instance.endOfFrame;
     try {
       final file = await CardExporter.exportAndSave(_boundary);
+      if (st != null) {
+        final title = st.elements['title']?.text.trim() ?? '';
+        await ref.read(myCreationsProvider.notifier).saveCard(
+              sourceImage: file,
+              title: title.isEmpty ? st.template.name : title,
+              templateName: st.template.name,
+              isVip: isVip,
+            );
+        unawaited(AppAnalytics.cardExported(
+          templateId: st.template.id,
+          isVip: isVip,
+        ));
+      }
       if (mounted) context.pushReplacement(Routes.share, extra: file.path);
     } on AppException catch (e) {
       if (mounted) {
@@ -159,6 +185,8 @@ class _CardEditorScreenState extends ConsumerState<CardEditorScreen> {
     ];
     final wishes = ref.watch(wishSuggestionsProvider).valueOrNull ?? const <WishSuggestion>[];
     final fonts = ref.watch(cardFontsProvider).valueOrNull ?? const [];
+    final isVip = ref.watch(isVipProvider);
+    final allTemplates = ref.watch(greetingTemplatesProvider).valueOrNull ?? const [];
     final accent = Theme.of(context).colorScheme.primary;
 
     if (s == null) {
@@ -188,6 +216,89 @@ class _CardEditorScreenState extends ConsumerState<CardEditorScreen> {
             .value
             .font
         : (s.selectedKey == null ? null : s.elements[s.selectedKey]?.font);
+    final currentScale = s.isCoupletSelected
+        ? s.elements.entries
+                .where((e) => s.template.elements
+                    .any((x) => x.key == e.key && x.type == CardElementType.couplet))
+                .map((e) => e.value.scale)
+                .firstOrNull ??
+            1.0
+        : (s.selectedKey == null ? 1.0 : (s.elements[s.selectedKey]?.scale ?? 1.0));
+    final bgChoices = [
+      for (final t in allTemplates)
+        if (sameOccasion(t.meta.occasion, occ) && (!t.isPremium || isVip)) t,
+    ];
+
+    void openBackgroundPicker() {
+      showModalBottomSheet<void>(
+        context: context,
+        backgroundColor: AppColors.surface,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        builder: (ctx) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Chọn nền thiệp', style: AppTheme.display(20)),
+                const SizedBox(height: 14),
+                SizedBox(
+                  height: 150,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: bgChoices.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 12),
+                    itemBuilder: (_, i) {
+                      final t = bgChoices[i];
+                      final on = s.effectiveBackground == t.background;
+                      return GestureDetector(
+                        onTap: () {
+                          ctrl.setBackground(t.background);
+                          Navigator.of(ctx).pop();
+                        },
+                        child: Column(
+                          children: [
+                            Container(
+                              width: 88,
+                              height: 110,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: on ? accent : AppColors.hairline,
+                                  width: on ? 2 : 1,
+                                ),
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(10),
+                                child: StorageImage(t.background),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            SizedBox(
+                              width: 88,
+                              child: Text(
+                                t.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
 
     return Scaffold(
       body: SafeArea(
@@ -225,7 +336,9 @@ class _CardEditorScreenState extends ConsumerState<CardEditorScreen> {
                               state: s,
                               couplet: couplet,
                               editable: true,
+                              showWatermark: !isVip,
                               onSelect: ctrl.select,
+                              onDoubleTapText: () => _textFocus.requestFocus(),
                               onDrag: ctrl.drag,
                               onDragEnd: ctrl.endDrag,
                             ),
@@ -240,7 +353,52 @@ class _CardEditorScreenState extends ConsumerState<CardEditorScreen> {
                         style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 12),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          _ToolChip(
+                            label: 'A-',
+                            accent: accent,
+                            onTap: () => ctrl.adjustScale(-0.1),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            child: Text(
+                              '${(currentScale * 100).round()}%',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.textMuted,
+                              ),
+                            ),
+                          ),
+                          _ToolChip(
+                            label: 'A+',
+                            accent: accent,
+                            onTap: () => ctrl.adjustScale(0.1),
+                          ),
+                          const SizedBox(width: 8),
+                          _ToolChip(
+                            label: 'Hiện năm',
+                            selected: s.showYear,
+                            accent: accent,
+                            onTap: ctrl.toggleYear,
+                          ),
+                          if (bgChoices.length > 1) ...[
+                            const SizedBox(width: 8),
+                            _ToolChip(
+                              label: 'Đổi nền',
+                              icon: Icons.wallpaper_outlined,
+                              accent: accent,
+                              onTap: openBackgroundPicker,
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                     Text(
                       'ĐANG SỬA: ${_selectionLabel(s)}',
                       style: TextStyle(
@@ -251,7 +409,7 @@ class _CardEditorScreenState extends ConsumerState<CardEditorScreen> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    if (s.isCoupletSelected)
+                    if (s.isCoupletSelected) ...[
                       SizedBox(
                         height: 48,
                         child: ListView.separated(
@@ -288,12 +446,77 @@ class _CardEditorScreenState extends ConsumerState<CardEditorScreen> {
                             );
                           },
                         ),
-                      )
-                    else if (spec != null)
+                      ),
+                      const SizedBox(height: 8),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: () {
+                            setState(() {
+                              _editingCustomCouplet = !_editingCustomCouplet;
+                              if (_editingCustomCouplet) {
+                                _coupletRightCtrl.text =
+                                    s.customCoupletFirst ?? couplet?.first ?? '';
+                                _coupletLeftCtrl.text =
+                                    s.customCoupletSecond ?? couplet?.second ?? '';
+                              }
+                            });
+                          },
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            foregroundColor: accent,
+                          ),
+                          icon: const Icon(Icons.edit_outlined, size: 16),
+                          label: Text(
+                            _editingCustomCouplet ? 'Ẩn sửa câu đối' : 'Tự sửa chữ câu đối',
+                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                      ),
+                      if (_editingCustomCouplet) ...[
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: TextField(
+                                controller: _coupletLeftCtrl,
+                                maxLength: 40,
+                                style: const TextStyle(fontSize: 13),
+                                decoration: const InputDecoration(
+                                  hintText: 'Vế trái',
+                                  counterText: '',
+                                  isDense: true,
+                                  contentPadding:
+                                      EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                                ),
+                                onChanged: (v) => ctrl.setCustomCouplet(second: v),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: TextField(
+                                controller: _coupletRightCtrl,
+                                maxLength: 40,
+                                style: const TextStyle(fontSize: 13),
+                                decoration: const InputDecoration(
+                                  hintText: 'Vế phải',
+                                  counterText: '',
+                                  isDense: true,
+                                  contentPadding:
+                                      EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                                ),
+                                onChanged: (v) => ctrl.setCustomCouplet(first: v),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ] else if (spec != null)
                       Semantics(
                         label: 'Nội dung chữ',
                         child: TextField(
                           controller: _textCtrl,
+                          focusNode: _textFocus,
                           maxLength: spec.maxChars,
                           style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
                           decoration: InputDecoration(
@@ -452,4 +675,61 @@ class _CardEditorScreenState extends ConsumerState<CardEditorScreen> {
       ),
     );
   }
+}
+
+class _ToolChip extends StatelessWidget {
+  const _ToolChip({
+    required this.label,
+    required this.accent,
+    required this.onTap,
+    this.selected = false,
+    this.icon,
+  });
+
+  final String label;
+  final Color accent;
+  final VoidCallback onTap;
+  final bool selected;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        selected: selected,
+        child: Material(
+          color: selected ? accent.withValues(alpha: 0.16) : AppColors.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: BorderSide(
+              color: selected ? accent : AppColors.ivory.withValues(alpha: 0.14),
+            ),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: onTap,
+            child: Container(
+              height: 36,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              alignment: Alignment.center,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[
+                    Icon(icon, size: 15, color: selected ? accent : AppColors.ivory),
+                    const SizedBox(width: 5),
+                  ],
+                  Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: selected ? accent : AppColors.ivory,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
 }

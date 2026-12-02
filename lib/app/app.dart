@@ -25,11 +25,12 @@ class TukaApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final accent = ref.watch(accentColorProvider);
+    final background = ref.watch(backgroundColorProvider);
 
     return MaterialApp.router(
       title: AppConfig.instance.appName,
       debugShowCheckedModeBanner: AppConfig.instance.isDev,
-      theme: AppTheme.dark(accent: accent),
+      theme: AppTheme.dark(accent: accent, background: background),
       routerConfig: router,
       locale: const Locale('vi'),
       supportedLocales: const [Locale('vi'), Locale('en')],

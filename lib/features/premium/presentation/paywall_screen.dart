@@ -7,6 +7,7 @@
 // Bố cục: ảnh hero của dịp lễ phía trên, 2 thẻ gói cạnh nhau, nút ở đáy.
 // ============================================================================
 
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -14,8 +15,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
+import '../../../app/routes.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../core/analytics/app_analytics.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/errors/app_exception.dart';
 import '../../../core/widgets/async_value_view.dart';
@@ -37,6 +40,12 @@ class PaywallScreen extends ConsumerStatefulWidget {
 
 class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   String? _selectedId = AppConfig.instance.iapTetSeasonId;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(AppAnalytics.paywallView());
+  }
 
   static String _nameOf(ProductDetails p) => p.title.split('(').first.trim();
 
@@ -64,6 +73,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       if (vip && context.mounted) context.pop();
     });
     final accent = Theme.of(context).colorScheme.primary;
+    final bg = Theme.of(context).scaffoldBackgroundColor;
     final hero = ref.watch(activeOccasionProvider)?.heroImage;
     final productsValue = ref.watch(_productsProvider);
     final cfg = AppConfig.instance;
@@ -99,13 +109,13 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 fit: StackFit.expand,
                 children: [
                   if (hero != null) StorageImage(hero),
-                  const DecoratedBox(
+                  DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Color(0x4D120807), Color(0x00120807), AppColors.lacquer],
-                        stops: [0, 0.3, 1],
+                        colors: [bg.withValues(alpha: 0.30), bg.withValues(alpha: 0), bg],
+                        stops: const [0, 0.3, 1],
                       ),
                     ),
                   ),
@@ -210,9 +220,16 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                             style: muted,
                             onPressed: () => ref.read(purchaseProvider.notifier).restore(),
                           ),
-                          // TODO(khai): thay link điều khoản và quyền riêng tư thật trước khi submit.
-                          _FooterLink(label: 'Điều khoản', style: muted, onPressed: () {}),
-                          _FooterLink(label: 'Quyền riêng tư', style: muted, onPressed: () {}),
+                          _FooterLink(
+                            label: 'Điều khoản',
+                            style: muted,
+                            onPressed: () => context.push(Routes.terms),
+                          ),
+                          _FooterLink(
+                            label: 'Quyền riêng tư',
+                            style: muted,
+                            onPressed: () => context.push(Routes.privacy),
+                          ),
                         ],
                       ),
                     ],

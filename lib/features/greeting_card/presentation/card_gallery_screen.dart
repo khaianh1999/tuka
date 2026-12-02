@@ -133,7 +133,11 @@ class CardGalleryScreen extends ConsumerWidget {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(14),
-                            child: CardCanvas(state: preview, couplet: couplet),
+                            child: CardCanvas(
+                              state: preview,
+                              couplet: couplet,
+                              showWatermark: !isVip,
+                            ),
                           ),
                           if (t.isPremium)
                             Positioned(

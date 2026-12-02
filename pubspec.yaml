@@ -42,6 +42,8 @@ dependencies:
   path_provider: ^2.1.5
   share_plus: ^13.3.1
   video_player: ^2.9.2           # Xem trước video đã dựng
+  file_picker: ^13.4.1           # Chọn nhạc có sẵn trong máy
+  wakelock_plus: ^1.8.2          # Giữ màn hình sáng khi dựng video
 
   # --- Kiếm tiền ------------------------------------------------------------
   google_mobile_ads: ^9.2.0

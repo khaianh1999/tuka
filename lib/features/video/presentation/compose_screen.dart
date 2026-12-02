@@ -3,20 +3,27 @@
 // ----------------------------------------------------------------------------
 // - Lời nhắn cảnh cuối: gõ tự do hoặc chạm câu gợi ý (lấy từ mẫu).
 //   Ô xem trước nhỏ (ảnh cuối + lời nhắn) cập nhật theo lúc gõ.
-// - Nhạc nền: nhạc có giấy phép (Firestore musicTracks) | không nhạc |
-//   nhạc có sẵn trong máy (TODO: thêm file_picker khi cần, xem ghi chú).
+// - Nhạc nền: nhạc có giấy phép (Firestore musicTracks, chạm nút phát để nghe
+//   thử) | không nhạc | chọn nhạc có sẵn trong máy (file_picker).
 // - Nút "Dựng video" -> màn Đang dựng.
 // ============================================================================
 
+import 'dart:async';
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:photo_manager/photo_manager.dart' show ThumbnailSize;
 import 'package:photo_manager_image_provider/photo_manager_image_provider.dart';
+import 'package:video_player/video_player.dart';
 
 import '../../../app/routes.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../core/logging/app_logger.dart';
 import '../../../core/widgets/storage_image.dart';
 import '../application/video_catalog.dart';
 import '../application/video_draft.dart';
@@ -30,14 +37,126 @@ class ComposeScreen extends ConsumerStatefulWidget {
 }
 
 class _ComposeScreenState extends ConsumerState<ComposeScreen> {
+  static final _log = AppLogger.tag('Compose');
   late final TextEditingController _msg =
       TextEditingController(text: ref.read(videoDraftProvider).message);
+  VideoPlayerController? _audioPlayer;
+  VoidCallback? _audioListener;
+  String? _playingId;
+  String? _loadingId;
 
   @override
   void dispose() {
+    _disposeAudio();
     _msg.dispose();
     super.dispose();
   }
+
+  void _disposeAudio() {
+    final p = _audioPlayer;
+    if (p != null && _audioListener != null) {
+      p.removeListener(_audioListener!);
+    }
+    _audioListener = null;
+    _audioPlayer = null;
+    unawaited(p?.dispose());
+  }
+
+  Future<void> _stopPreview() async {
+    _disposeAudio();
+    if (mounted) {
+      setState(() {
+        _playingId = null;
+        _loadingId = null;
+      });
+    }
+  }
+
+  Future<void> _togglePreview({
+    required String id,
+    String? storagePath,
+    String? localPath,
+  }) async {
+    if (_playingId == id || _loadingId == id) {
+      await _stopPreview();
+      return;
+    }
+    _disposeAudio();
+    setState(() {
+      _playingId = null;
+      _loadingId = id;
+    });
+    try {
+      final VideoPlayerController player;
+      if (localPath != null) {
+        player = VideoPlayerController.file(File(localPath));
+      } else if (storagePath != null) {
+        final url = await FirebaseStorage.instance.ref(storagePath).getDownloadURL();
+        player = VideoPlayerController.networkUrl(Uri.parse(url));
+      } else {
+        throw StateError('Missing audio source');
+      }
+      _audioPlayer = player;
+      await player.initialize();
+      if (!mounted || _audioPlayer != player) {
+        await player.dispose();
+        return;
+      }
+      await player.setLooping(false);
+      void onTick() {
+        final v = player.value;
+        if (v.isInitialized &&
+            v.duration > Duration.zero &&
+            v.position >= v.duration &&
+            !v.isPlaying &&
+            mounted &&
+            _playingId == id) {
+          setState(() => _playingId = null);
+        }
+      }
+
+      _audioListener = onTick;
+      player.addListener(onTick);
+      await player.play();
+      if (mounted) {
+        setState(() {
+          _loadingId = null;
+          _playingId = id;
+        });
+      }
+    } catch (e, s) {
+      _log.w('Không phát được nhạc nghe thử ($id)', e, s);
+      _disposeAudio();
+      if (mounted) {
+        setState(() {
+          _loadingId = null;
+          _playingId = null;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Chưa có file nhạc nghe thử cho bài này.')),
+        );
+      }
+    }
+  }
+
+  Future<void> _pickLocalMusic(VideoDraftController ctrl) async {
+    try {
+      final files = await FilePicker.pickFiles(type: FileType.audio);
+      final path = files.firstOrNull?.path;
+      if (path == null || path.isEmpty) return;
+      ctrl.setMusic(LocalMusic(path));
+      _log.i('Chọn nhạc từ máy: $path');
+    } catch (e, s) {
+      _log.e('Chọn nhạc trong máy lỗi', e, s);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Không mở được trình chọn nhạc trên máy.')),
+        );
+      }
+    }
+  }
+
+  static String _fileName(String path) => path.split(RegExp(r'[/\\]')).last;
 
   static String _mmss(int seconds) =>
       '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
@@ -154,7 +273,10 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> {
                         children: [
                           for (final t in tracks)
                             _MusicRow(
-                              icon: Icons.play_arrow_rounded,
+                              icon: _playingId == t.id
+                                  ? Icons.stop_rounded
+                                  : Icons.play_arrow_rounded,
+                              loading: _loadingId == t.id,
                               title: t.name,
                               subtitle: [
                                 if (t.artist.isNotEmpty) t.artist,
@@ -163,18 +285,34 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> {
                               selected: selectedId() == t.id,
                               showDivider: true,
                               onTap: () => ctrl.setMusic(LicensedMusic(t)),
+                              onIconTap: () => _togglePreview(id: t.id, storagePath: t.file),
                             ),
                           _MusicRow(
                             icon: Icons.music_off_rounded,
                             title: 'Không dùng nhạc',
                             subtitle: 'Tự thêm khi đăng TikTok, Facebook',
                             selected: selectedId() == 'none',
-                            showDivider: false,
-                            onTap: () => ctrl.setMusic(const NoMusic()),
+                            showDivider: true,
+                            onTap: () {
+                              unawaited(_stopPreview());
+                              ctrl.setMusic(const NoMusic());
+                            },
                           ),
-                          // Nhạc trong máy ("Chọn nhạc có sẵn trong máy" trong thiết kế):
-                          // thêm package file_picker rồi gọi
-                          // ctrl.setMusic(LocalMusic(path)). Để ngoài MVP cho gọn quyền.
+                          if (draft.music case LocalMusic(:final path))
+                            _MusicRow(
+                              icon: _playingId == 'local'
+                                  ? Icons.stop_rounded
+                                  : Icons.play_arrow_rounded,
+                              loading: _loadingId == 'local',
+                              title: _fileName(path),
+                              subtitle: 'Nhạc từ máy · chạm lại để đổi bài',
+                              selected: true,
+                              showDivider: false,
+                              onTap: () => _pickLocalMusic(ctrl),
+                              onIconTap: () => _togglePreview(id: 'local', localPath: path),
+                            )
+                          else
+                            _PickLocalMusicRow(onTap: () => _pickLocalMusic(ctrl)),
                         ],
                       ),
                     ),
@@ -187,7 +325,10 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> {
               child: _ArrowCta(
                 label: 'Dựng video',
                 icon: Icons.auto_awesome_rounded,
-                onPressed: () => context.push(Routes.rendering),
+                onPressed: () {
+                  unawaited(_stopPreview());
+                  context.push(Routes.rendering);
+                },
               ),
             ),
           ],
@@ -399,23 +540,43 @@ class _SuggestionChip extends StatelessWidget {
 class _MusicRow extends StatelessWidget {
   const _MusicRow({
     required this.icon,
+    this.loading = false,
     required this.title,
     required this.subtitle,
     required this.selected,
     required this.showDivider,
     required this.onTap,
+    this.onIconTap,
   });
 
   final IconData icon;
+  final bool loading;
   final String title;
   final String subtitle;
   final bool selected;
   final bool showDivider;
   final VoidCallback onTap;
+  final VoidCallback? onIconTap;
 
   @override
   Widget build(BuildContext context) {
     final accent = Theme.of(context).colorScheme.primary;
+    final iconWidget = Container(
+      width: 34,
+      height: 34,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.12),
+        shape: BoxShape.circle,
+      ),
+      child: loading
+          ? SizedBox(
+              width: 14,
+              height: 14,
+              child: CircularProgressIndicator(strokeWidth: 2, color: accent),
+            )
+          : Icon(icon, size: 17, color: accent),
+    );
     return Semantics(
       inMutuallyExclusiveGroup: true,
       checked: selected,
@@ -438,16 +599,21 @@ class _MusicRow extends StatelessWidget {
                 : null,
             child: Row(
               children: [
-                Container(
-                  width: 34,
-                  height: 34,
-                  decoration: BoxDecoration(
-                    color: accent.withValues(alpha: 0.12),
-                    shape: BoxShape.circle,
+                if (onIconTap != null)
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onIconTap,
+                    child: Padding(
+                      padding: const EdgeInsets.all(4),
+                      child: iconWidget,
+                    ),
+                  )
+                else
+                  Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: iconWidget,
                   ),
-                  child: Icon(icon, size: 17, color: accent),
-                ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -484,6 +650,57 @@ class _MusicRow extends StatelessWidget {
                             color: AppColors.ivory.withValues(alpha: 0.35),
                             width: 1.5,
                           ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Dòng "+ Chọn nhạc có sẵn trong máy" ở đáy khối Nhạc nền.
+class _PickLocalMusicRow extends StatelessWidget {
+  const _PickLocalMusicRow({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = Theme.of(context).colorScheme.primary;
+    return Semantics(
+      button: true,
+      label: 'Chọn nhạc có sẵn trong máy',
+      excludeSemantics: true,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 56),
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+            child: Row(
+              children: [
+                Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: accent.withValues(alpha: 0.55)),
+                  ),
+                  child: Icon(Icons.add_rounded, size: 18, color: accent),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'Chọn nhạc có sẵn trong máy',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: accent,
+                    ),
                   ),
                 ),
               ],

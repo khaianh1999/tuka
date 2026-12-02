@@ -11,6 +11,7 @@
 // Công tắc từ xa: config/app.features.videoExport = false -> không cho dựng.
 // ============================================================================
 
+import 'dart:async';
 import 'dart:io';
 
 import 'package:firebase_storage/firebase_storage.dart';
@@ -18,6 +19,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../../core/analytics/app_analytics.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/errors/app_exception.dart';
 import '../../../core/logging/app_logger.dart';
@@ -77,6 +79,13 @@ class RenderController extends Notifier<RenderState> {
     state = const RenderState(running: true);
     final cfg = AppConfig.instance;
     final sw = Stopwatch()..start();
+    final hd = draft.unlockedHd || ref.read(isVipProvider);
+    unawaited(AppAnalytics.renderStart(
+      templateId: template.id,
+      photoCount: draft.photos.length,
+      hasMusic: draft.music is! NoMusic,
+      isHd: hd,
+    ));
 
     try {
       final dir = await getTemporaryDirectory();
@@ -98,10 +107,10 @@ class RenderController extends Notifier<RenderState> {
       // 2. Khung + lời nhắn
       state = state.copyWith(step: RenderStep.decorate);
       String? framePath;
+      final hd = draft.unlockedHd || ref.read(isVipProvider);
       if (template.frameImage != null) {
         framePath = await _download(template.frameImage!, '${work.path}/frame.png');
       }
-      final hd = draft.unlockedHd || ref.read(isVipProvider);
       String? textPath;
       final message = draft.message.trim();
       if (message.isNotEmpty) {
@@ -128,8 +137,7 @@ class RenderController extends Notifier<RenderState> {
       final musicPath = switch (draft.music) {
         NoMusic() => null,
         LocalMusic(:final path) => path,
-        LicensedMusic(:final track) =>
-          await _download(track.file, '${work.path}/music.m4a'),
+        LicensedMusic(:final track) => await _downloadMusic(track, '${work.path}/music.m4a'),
       };
 
       // 4. FFmpeg
@@ -148,21 +156,35 @@ class RenderController extends Notifier<RenderState> {
         watermarkOverlayPath: markPath,
         musicPath: musicPath,
       );
-      final out = await ref.read(videoRendererProvider).render(
-            spec,
-            onProgress: (p) => state = state.copyWith(progress: 0.25 + 0.75 * p),
-          );
+      final renderer = ref.read(videoRendererProvider);
+      final out = await renderer.render(
+        spec,
+        onProgress: (p) => state = state.copyWith(progress: 0.25 + 0.75 * p),
+      );
 
       ref.read(videoDraftProvider.notifier).setOutput(out);
       state = state.copyWith(step: RenderStep.done, progress: 1, running: false);
+      final sizeBytes = out.lengthSync();
       _log.i('Xong trong ${sw.elapsed.inSeconds}s: ${out.path} '
-          '(${(out.lengthSync() / 1e6).toStringAsFixed(1)} MB)');
+          '(${(sizeBytes / 1e6).toStringAsFixed(1)} MB)');
+      unawaited(AppAnalytics.renderSuccess(
+        templateId: template.id,
+        durationMs: sw.elapsedMilliseconds,
+        encoder: renderer.lastUsedEncoder ?? spec.encoder,
+        sizeKb: (sizeBytes / 1024).round(),
+        isHd: hd,
+      ));
       return out;
     } on AppException catch (e) {
       _log.e('Dựng thất bại: ${e.code}', e.cause, e.stack);
+      unawaited(AppAnalytics.renderFailed(templateId: template.id, errorCode: e.code));
       state = state.copyWith(running: false, error: e);
     } catch (e, s) {
       _log.e('Dựng thất bại (lỗi không lường trước)', e, s);
+      unawaited(AppAnalytics.renderFailed(
+        templateId: template.id,
+        errorCode: ErrorCodes.renderFailed,
+      ));
       state = state.copyWith(
         running: false,
         error: AppException(
@@ -179,6 +201,19 @@ class RenderController extends Notifier<RenderState> {
   Future<void> cancel() async {
     await ref.read(videoRendererProvider).cancel();
     state = state.copyWith(running: false);
+  }
+
+  Future<String> _downloadMusic(MusicTrack track, String localPath) async {
+    try {
+      return await _download(track.file, localPath);
+    } on FirebaseException catch (e, s) {
+      throw AppException(
+        ErrorCodes.renderFailed,
+        'Không tải được bản nhạc nền "${track.name}". Bạn chọn bài khác hoặc "Không dùng nhạc" nhé.',
+        cause: e,
+        stack: s,
+      );
+    }
   }
 
   Future<String> _download(String storagePath, String localPath) async {

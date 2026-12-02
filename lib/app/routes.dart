@@ -25,6 +25,8 @@ abstract final class Routes {
   static const paywall = '/vip'; // màn 14
   static const settings = '/settings'; // màn 15
   static const debug = '/debug'; // chỉ bản dev
+  static const privacy = '/legal/privacy';
+  static const terms = '/legal/terms';
 
   static String templateDetailOf(String id) => '$templateDetail/$id';
   static String cardEditorOf(String id) => '$cardEditor/$id';

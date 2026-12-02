@@ -30,21 +30,24 @@ abstract final class AppTheme {
         color: color ?? AppColors.ivory,
       );
 
-  static ThemeData dark({Color accent = AppColors.gold}) {
+  static ThemeData dark({
+    Color accent = AppColors.gold,
+    Color background = AppColors.lacquer,
+  }) {
     final scheme = ColorScheme.fromSeed(
       seedColor: accent,
       brightness: Brightness.dark,
     ).copyWith(
       primary: accent,
       onPrimary: AppColors.onGold,
-      surface: AppColors.lacquer,
+      surface: background,
       onSurface: AppColors.ivory,
     );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: AppColors.lacquer,
+      scaffoldBackgroundColor: background,
       fontFamily: sans,
       textTheme: TextTheme(
         displaySmall: display(36),

@@ -66,6 +66,12 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>TuKA cần xem ảnh để gợi ý khoảnh khắc đẹp nhất năm. Ảnh không rời khỏi máy.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>TuKA lưu video và thiệp bạn vừa làm vào Thư viện ảnh.</string>
+	<key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key>
+	<true/>
 	<!-- AdMob App ID: đổi sang ID thật trước khi phát hành iOS -->
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-3940256099942544~1458002511</string>

@@ -10,6 +10,7 @@
 // ============================================================================
 
 import 'dart:async';
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -22,12 +23,14 @@ import 'package:video_player/video_player.dart';
 import '../../../app/routes.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../core/analytics/app_analytics.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/errors/app_exception.dart';
 import '../../../core/logging/app_logger.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../ads/interstitial_ad_service.dart';
 import '../../ads/rewarded_ad_service.dart';
+import '../../my_creations/data/creations_repository.dart';
 import '../../premium/data/purchase_service.dart';
 import '../../remote_config/data/remote_config_repository.dart';
 import '../../remote_config/domain/remote_app_config.dart';
@@ -55,18 +58,26 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
   static final _log = AppLogger.tag('Preview');
   VideoPlayerController? _player;
   bool _saving = false;
+  String? _playerError;
 
   @override
   void initState() {
     super.initState();
     final out = ref.read(videoDraftProvider).output;
-    if (out != null) {
+    if (out == null) {
+      _playerError = 'Không tìm thấy file video xem trước.';
+    } else {
       final player = VideoPlayerController.file(out);
       _player = player;
       unawaited(player.initialize().then((_) async {
         if (mounted) setState(() {});
         await player.setLooping(true);
         await player.play();
+      }).catchError((Object e, StackTrace s) {
+        _log.e('Không phát được video xem trước', e, s);
+        if (mounted) {
+          setState(() => _playerError = 'Không phát được video xem trước. Bạn thử dựng lại nhé.');
+        }
       }));
     }
     unawaited(ref.read(rewardedAdServiceProvider).preload());
@@ -88,12 +99,40 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
   }
 
   Future<void> _save() async {
-    final out = ref.read(videoDraftProvider).output;
+    final draft = ref.read(videoDraftProvider);
+    final out = draft.output;
     if (out == null) return;
     setState(() => _saving = true);
     try {
       await PhotoManager.editor.saveVideo(out, title: 'TuKA');
       _log.i('Đã lưu video vào thư viện: ${out.path}');
+
+      final hd = ref.read(isVipProvider) || draft.unlockedHd;
+      final t = draft.template;
+      final durationSec = t == null || draft.photos.isEmpty
+          ? (_player?.value.duration.inSeconds ?? 0)
+          : (t.durationFor(draft.photos.length).inMilliseconds / 1000).round();
+      Uint8List? thumb;
+      if (draft.photos.isNotEmpty) {
+        try {
+          thumb = await draft.photos.first.thumbnailDataWithSize(
+            const ThumbnailSize(400, 712),
+          );
+        } catch (_) {}
+      }
+      await ref.read(myCreationsProvider.notifier).saveVideo(
+            sourceVideo: out,
+            title: draft.message,
+            templateName: t?.name ?? 'TuKA',
+            durationSeconds: durationSec,
+            isHd: hd,
+            thumbnailBytes: thumb,
+          );
+      unawaited(AppAnalytics.videoExported(
+        templateId: t?.id ?? 'unknown',
+        isHd: hd,
+      ));
+
       // Video đã lưu xong rồi mới hiện quảng cáo, không chặn việc lưu.
       if (_interstitialAllowed) {
         await ref.read(interstitialAdServiceProvider).showIfReady();
@@ -243,6 +282,31 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
                   width: p.value.size.width,
                   height: p.value.size.height,
                   child: VideoPlayer(p),
+                ),
+              )
+            else if (_playerError != null)
+              Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 28),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.error_outline_rounded,
+                          size: 40, color: AppColors.danger),
+                      const SizedBox(height: 12),
+                      Text(
+                        _playerError!,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 14, color: AppColors.textMuted),
+                      ),
+                      const SizedBox(height: 14),
+                      OutlinedButton.icon(
+                        onPressed: () => context.pushReplacement(Routes.rendering),
+                        icon: const Icon(Icons.refresh_rounded, size: 18),
+                        label: const Text('Dựng lại'),
+                      ),
+                    ],
+                  ),
                 ),
               )
             else

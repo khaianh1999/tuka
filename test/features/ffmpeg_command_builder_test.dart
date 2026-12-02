@@ -1,6 +1,7 @@
 // Câu lệnh FFmpeg: thời lượng, offset xfade, lớp phủ, nhạc.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tuka/features/video/data/ffmpeg_command_builder.dart';
+import 'package:tuka/features/video/data/video_renderer.dart';
 
 void main() {
   const spec = SlideshowSpec(
@@ -35,5 +36,21 @@ void main() {
     expect(args, containsAllInOrder(['-map', '[vout]']));
     expect(args.join(' '), contains('afade=t=out:st=5.000:d=1.5'));
     expect(args.last, 'out.mp4');
+  });
+
+  test('libx264 thêm preset veryfast và pix_fmt yuv420p', () {
+    final args = FfmpegCommandBuilder.build(spec.copyWith(encoder: 'libx264'));
+    expect(
+      args,
+      containsAllInOrder(['-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p']),
+    );
+  });
+
+  test('fallbackEncodersFor giữ thứ tự ưu tiên và không trùng lặp', () {
+    expect(
+      fallbackEncodersFor('h264_mediacodec'),
+      ['h264_mediacodec', 'libx264', 'mpeg4'],
+    );
+    expect(fallbackEncodersFor('libx264'), ['libx264', 'mpeg4']);
   });
 }

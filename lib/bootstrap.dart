@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
+import 'core/analytics/app_analytics.dart';
 import 'core/config/app_config.dart';
 import 'core/firebase/firebase_bootstrap.dart';
 import 'core/logging/app_logger.dart';
@@ -43,6 +44,8 @@ Future<void> bootstrap() async {
     runApp(_StartupErrorApp(error: e));
     return;
   }
+
+  unawaited(AppAnalytics.markAppOpen());
 
   final info = await AppInfo.load();
   final prefs = await SharedPreferences.getInstance();

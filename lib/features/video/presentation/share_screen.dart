@@ -21,6 +21,7 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../core/logging/app_logger.dart';
 import '../../../core/widgets/primary_button.dart';
+import '../../banners/presentation/banner_slot.dart';
 import '../../gifts/presentation/gift_strip.dart';
 import '../../occasions/occasion.dart';
 import '../../premium/data/purchase_service.dart';
@@ -96,6 +97,7 @@ class ShareScreen extends ConsumerWidget {
                     ),
                     _TiltedCover(
                       cover: cover,
+                      isCard: isCard,
                       caption: isCard ? null : draft.message,
                     ),
                     const SizedBox(height: 10),
@@ -127,16 +129,24 @@ class ShareScreen extends ConsumerWidget {
                           ? null
                           : () async {
                               _log.i('Chia sẻ $path');
-                              await Share.shareXFiles([XFile(path)], text: 'Làm bằng TuKA');
+                              await SharePlus.instance.share(
+                                ShareParams(files: [XFile(path)], text: 'Làm bằng TuKA'),
+                              );
                             },
                     ),
                     const SizedBox(height: 12),
-                    const Text(
-                      'Muốn nhạc đang thịnh hành? Chọn nhạc ngay trong TikTok hoặc Facebook khi đăng.',
+                    Text(
+                      isCard
+                          ? 'Gửi trực tiếp qua Zalo, Facebook hoặc Messenger cho người thân nhé.'
+                          : 'Muốn nhạc đang thịnh hành? Chọn nhạc ngay trong TikTok hoặc Facebook khi đăng.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: AppColors.textMuted),
+                      style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
                     ),
                     const Spacer(),
+                    const BannerSlot(
+                      placement: 'after_export',
+                      padding: EdgeInsets.only(top: 20),
+                    ),
                     if (giftsOn) ...[
                       const SizedBox(height: 24),
                       GiftStrip(
@@ -158,15 +168,22 @@ class ShareScreen extends ConsumerWidget {
 
 /// Ảnh bìa nghiêng -4°, viền vàng, quầng sáng và vài ngôi sao trang trí.
 class _TiltedCover extends StatelessWidget {
-  const _TiltedCover({required this.cover, this.caption});
+  const _TiltedCover({
+    required this.cover,
+    required this.isCard,
+    this.caption,
+  });
 
   final Widget cover;
+  final bool isCard;
   final String? caption;
 
   @override
   Widget build(BuildContext context) {
     final accent = Theme.of(context).colorScheme.primary;
     final cap = caption;
+    final coverWidth = isCard ? 184.0 : 140.0;
+    final coverHeight = isCard ? 230.0 : 248.0;
     return ExcludeSemantics(
       child: SizedBox(
         width: 260,
@@ -197,8 +214,8 @@ class _TiltedCover extends StatelessWidget {
             Transform.rotate(
               angle: -4 * 3.1415926535 / 180,
               child: Container(
-                width: 140,
-                height: 248,
+                width: coverWidth,
+                height: coverHeight,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(color: accent.withValues(alpha: 0.7), width: 1.5),

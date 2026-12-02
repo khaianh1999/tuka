@@ -6,6 +6,7 @@
 // Giữ màn hình sáng là việc của nền tảng (có thể thêm wakelock_plus nếu cần).
 // ============================================================================
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -13,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:photo_manager/photo_manager.dart' show ThumbnailSize;
 import 'package:photo_manager_image_provider/photo_manager_image_provider.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../app/routes.dart';
 import '../../../app/theme/app_colors.dart';
@@ -38,6 +40,22 @@ class _RenderingScreenState extends ConsumerState<RenderingScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _run());
   }
 
+  @override
+  void dispose() {
+    unawaited(_setWakelock(false));
+    super.dispose();
+  }
+
+  Future<void> _setWakelock(bool enable) async {
+    try {
+      if (enable) {
+        await WakelockPlus.enable();
+      } else {
+        await WakelockPlus.disable();
+      }
+    } catch (_) {}
+  }
+
   Future<void> _run() async {
     // Công tắc từ xa: tắt xuất video khi phát hiện lỗi hàng loạt.
     if (!ref.read(featureOnProvider(FeatureKeys.videoExport))) {
@@ -47,8 +65,13 @@ class _RenderingScreenState extends ConsumerState<RenderingScreen> {
       context.pop();
       return;
     }
-    final file = await ref.read(renderControllerProvider.notifier).start();
-    if (file != null && mounted) context.pushReplacement(Routes.preview);
+    await _setWakelock(true);
+    try {
+      final file = await ref.read(renderControllerProvider.notifier).start();
+      if (file != null && mounted) context.pushReplacement(Routes.preview);
+    } finally {
+      await _setWakelock(false);
+    }
   }
 
   /// Nhãn từng bước, lấy số ảnh và tên nhạc từ bản nháp.

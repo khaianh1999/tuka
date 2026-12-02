@@ -19,6 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/analytics/app_analytics.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/errors/app_exception.dart';
 import '../../../core/logging/app_logger.dart';
@@ -122,6 +123,9 @@ class PurchaseService extends Notifier<Entitlement> {
           await _prefs.setInt(_kExpires, ent.expiresAt!.millisecondsSinceEpoch);
           state = ent;
           _log.i('Đã kích hoạt VIP: $ent');
+          if (p.status == PurchaseStatus.purchased) {
+            unawaited(AppAnalytics.purchaseSuccess(productId: p.productID));
+          }
         case PurchaseStatus.error:
           _log.e('Mua lỗi: ${p.error}');
         case PurchaseStatus.canceled:
