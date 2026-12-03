@@ -80,10 +80,29 @@ Admin tăng `contentVersion` → mọi provider nội dung tự tải lại → 
 ```
 TemplateDetail ──start()──> VideoDraft ──> PhotoPicker (togglePhoto) ──> Compose (message, music)
    ──> Rendering: RenderController.start()
-         1. ảnh -> file   2. TextOverlayPainter (chữ, watermark)   3. tải nhạc
+         1. nạp font của mẫu, vẽ cảnh mở đầu (SceneComposer)
+         2. từng ảnh (thu nhỏ 1920px) -> một cảnh 1080x1920 theo bố cục của mẫu;
+            cảnh kết thúc; lớp hạt (PNG tuần hoàn); watermark
+         3. tải nhạc
          4. FfmpegCommandBuilder.build() -> FfmpegVideoRenderer.render()
+            (zoompan từng cảnh, xfade nhiều kiểu, cuộn lớp hạt, nhạc lặp + fade)
    ──> Preview (lưu / xem quảng cáo / mua VIP) ──> Share
 ```
+
+### Mỗi mẫu một phong cách (VideoStyle)
+
+`domain/video_style.dart` quyết định video của một mẫu trông thế nào: bố cục ảnh
+(tràn khung / nền mờ / polaroid / khung trang trí), chuyển động (Ken Burns, thu nhỏ,
+lia ngang, nhẹ, đứng yên), danh sách kiểu chuyển cảnh, chỉnh màu, hiệu ứng hạt
+(hoa đào, hoa mai, đèn lồng, pháo hoa, tuyết, tim, confetti, bóng bay...), font tiêu
+đề/chú thích, màu, chữ mở đầu/kết thúc. Thứ tự áp dụng: mặc định theo dịp lễ ->
+preset theo id mẫu -> trường `style` trong document Firestore (admin chỉnh không
+cần cập nhật app, xem comment đầu `video_models.dart`).
+
+Kiểu chuyển cảnh chỉ nhận các giá trị trong `kSupportedTransitions`
+(`ffmpeg_command_builder.dart`) – đã chạy thử trên FFmpeg 8.0 của ffmpeg-kit.
+`slideup`/`slidedown` làm FFmpeg 8.0 crash (SIGSEGV, app bị tắt) nên tự đổi sang
+`smoothup`/`smoothdown`. Thêm kiểu mới: chạy thử trên máy Android thật trước.
 
 ## Quy ước
 

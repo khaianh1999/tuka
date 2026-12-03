@@ -42,9 +42,12 @@ class TemplatesTab extends ConsumerWidget {
           data: (all) {
             // Nhóm theo dịp; mẫu không gắn dịp nằm chung nhóm "".
             final ids = <String>[for (final t in all) t.meta.occasion ?? ''].toSet().toList();
+            // shortName viết thường để ghép câu ("Mẫu cho tốt nghiệp"); trên chip
+            // thì viết hoa chữ đầu cho đồng bộ với "Tết", "Valentine".
+            String cap(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
             String label(String id) {
               for (final o in occasions) {
-                if (o.meta.id == id) return o.shortName.isNotEmpty ? o.shortName : o.name;
+                if (o.meta.id == id) return cap(o.shortName.isNotEmpty ? o.shortName : o.name);
               }
               return id.isEmpty ? 'Khác' : id;
             }

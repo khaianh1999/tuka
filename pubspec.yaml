@@ -52,9 +52,10 @@ dependencies:
   # --- Media ----------------------------------------------------------------
   cached_network_image: ^4.0.7
   # Render video bằng FFmpeg. FFmpegKit gốc đã ngừng phát triển (2025),
-  # dùng bản fork cộng đồng, bản build LGPL. KIỂM TRA LẠI tên + phiên bản
-  # trên pub.dev trước khi chạy `flutter pub get`.
-  ffmpeg_kit_flutter_new: ^5.0.0
+  # dùng bản fork cộng đồng. Gói `_min` là bản build LGPL (không có libx264/
+  # x265 – GPL), mã hóa bằng h264_mediacodec / h264_videotoolbox, dự phòng mpeg4.
+  # KHÔNG đổi sang `ffmpeg_kit_flutter_new` (bản GPL) – app đóng mã nguồn.
+  ffmpeg_kit_flutter_new_min: ^4.0.0
 
 dev_dependencies:
   flutter_test:

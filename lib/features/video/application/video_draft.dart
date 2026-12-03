@@ -24,6 +24,7 @@ class VideoDraft {
     this.music = const NoMusic(),
     this.output,
     this.unlockedHd = false,
+    this.musicTouched = false,
   });
 
   final VideoTemplate? template;
@@ -37,8 +38,11 @@ class VideoDraft {
   /// Đã mở bản HD không watermark (bằng VIP hoặc xem quảng cáo).
   final bool unlockedHd;
 
-  bool get hasEnoughPhotos =>
-      template != null && photos.length >= template!.minPhotos;
+  /// Đã chọn nhạc (người dùng tự chọn, hoặc đã gán nhạc mặc định của mẫu).
+  /// Dùng để chỉ gán `defaultMusicId` một lần, không ghi đè lựa chọn của người dùng.
+  final bool musicTouched;
+
+  bool get hasEnoughPhotos => template != null && photos.length >= template!.minPhotos;
 
   VideoDraft copyWith({
     VideoTemplate? template,
@@ -47,6 +51,7 @@ class VideoDraft {
     MusicChoice? music,
     File? output,
     bool? unlockedHd,
+    bool? musicTouched,
   }) =>
       VideoDraft(
         template: template ?? this.template,
@@ -55,6 +60,7 @@ class VideoDraft {
         music: music ?? this.music,
         output: output ?? this.output,
         unlockedHd: unlockedHd ?? this.unlockedHd,
+        musicTouched: musicTouched ?? this.musicTouched,
       );
 
   @override
@@ -95,7 +101,20 @@ class VideoDraftController extends Notifier<VideoDraft> {
   }
 
   void setMessage(String m) => state = state.copyWith(message: m);
-  void setMusic(MusicChoice m) => state = state.copyWith(music: m);
+  void setMusic(MusicChoice m) => state = state.copyWith(music: m, musicTouched: true);
+
+  /// Gán nhạc nền đi kèm mẫu (`defaultMusicId`) nếu người dùng chưa chọn gì.
+  void applyDefaultMusic(List<MusicTrack> tracks) {
+    if (state.musicTouched) return;
+    final id = state.template?.defaultMusicId;
+    final track = id == null ? null : tracks.where((t) => t.id == id).firstOrNull;
+    if (track != null) _log.i('Nhạc mặc định của mẫu: ${track.id}');
+    state = state.copyWith(
+      music: track == null ? null : LicensedMusic(track),
+      musicTouched: true,
+    );
+  }
+
   void setOutput(File f) => state = state.copyWith(output: f);
   void unlockHd() {
     _log.i('Mở khóa bản HD');

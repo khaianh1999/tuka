@@ -8,7 +8,10 @@
 // Dự phòng encoder:
 //   Một số thiết bị hoặc máy ảo Android có `h264_mediacodec` trả về code=0
 //   nhưng rớt toàn bộ frame (file mp4 chỉ ~262 bytes). Khi phát hiện file < 10KB
-//   hoặc mã trả về != 0, renderer tự thử lần lượt `libx264` rồi `mpeg4`.
+//   Có nhạc thì file lỗi vẫn nặng cả MB (chỉ có tiếng) nên còn kiểm tra bằng
+//   FFprobe: phải có luồng hình dài ít nhất nửa video.
+//   Khi file không hợp lệ hoặc mã trả về != 0, renderer tự thử lại bằng `mpeg4` (bản FFmpeg LGPL
+//   `ffmpeg_kit_flutter_new_min` không có libx264 – đó là thư viện GPL).
 //
 // Debug:
 //   - Câu lệnh FFmpeg đầy đủ được log ở mức debug (copy chạy thử trên máy tính).
@@ -19,8 +22,9 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit.dart';
-import 'package:ffmpeg_kit_flutter_new/return_code.dart';
+import 'package:ffmpeg_kit_flutter_new_min/ffmpeg_kit.dart';
+import 'package:ffmpeg_kit_flutter_new_min/ffprobe_kit.dart';
+import 'package:ffmpeg_kit_flutter_new_min/return_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/app_exception.dart';
@@ -33,7 +37,7 @@ const int minValidVideoBytes = 10 * 1024;
 /// Danh sách encoder theo thứ tự ưu tiên, không trùng lặp.
 List<String> fallbackEncodersFor(String primary) {
   final result = <String>[];
-  for (final e in [primary, 'libx264', 'mpeg4']) {
+  for (final e in [primary, 'mpeg4']) {
     if (e.isNotEmpty && !result.contains(e)) result.add(e);
   }
   return result;
@@ -72,14 +76,14 @@ class FfmpegVideoRenderer implements VideoRenderer {
           encoder == spec.encoder ? spec : spec.copyWith(encoder: encoder);
       try {
         final out = await _runSingle(attemptSpec, onProgress: onProgress);
-        final size = out.existsSync() ? out.lengthSync() : 0;
-        if (size >= minValidVideoBytes) {
+        final problem = await _checkOutput(out, attemptSpec.totalSeconds);
+        if (problem == null) {
           _lastUsedEncoder = encoder;
-          _log.i('Dựng video thành công với $encoder (${(size / 1024).round()} KB)');
+          _log.i('Dựng video thành công với $encoder (${(out.lengthSync() / 1024).round()} KB)');
           return out;
         }
-        _log.w('Encoder $encoder ra file không hợp lệ ($size bytes), thử bộ mã hóa dự phòng...');
-        lastCause = 'encoder $encoder produced invalid file ($size bytes)';
+        _log.w('Encoder $encoder ra file không hợp lệ ($problem), thử bộ mã hóa dự phòng...');
+        lastCause = 'encoder $encoder produced invalid file ($problem)';
         if (out.existsSync()) out.deleteSync();
       } on AppException catch (e) {
         if (e.code == 'render_cancel') rethrow;
@@ -137,6 +141,28 @@ class FfmpegVideoRenderer implements VideoRenderer {
     );
     _sessionId = session.getSessionId();
     return done.future;
+  }
+
+  /// null nếu file dùng được; ngược lại là lý do (để log).
+  Future<String?> _checkOutput(File out, double expectedSeconds) async {
+    final size = out.existsSync() ? out.lengthSync() : 0;
+    if (size < minValidVideoBytes) return '$size bytes';
+    try {
+      final session = await FFprobeKit.getMediaInformation(out.path);
+      final info = session.getMediaInformation();
+      if (info == null) return 'không đọc được thông tin media';
+      final video = info.getStreams().where((s) => s.getType() == 'video').firstOrNull;
+      if (video == null) return 'không có luồng hình ($size bytes, chỉ có tiếng)';
+      final seconds = double.tryParse('${video.getAllProperties()?['duration'] ?? info.getDuration() ?? ''}');
+      if (seconds != null && seconds < expectedSeconds * 0.5) {
+        return 'luồng hình chỉ dài ${seconds.toStringAsFixed(1)}s';
+      }
+      return null;
+    } catch (e) {
+      // FFprobe lỗi thì không chặn: file đã qua kiểm tra dung lượng.
+      _log.w('Không kiểm tra được file bằng FFprobe', e);
+      return null;
+    }
   }
 
   void _deletePartial(String path) {

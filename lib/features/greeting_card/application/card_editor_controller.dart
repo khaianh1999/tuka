@@ -127,6 +127,11 @@ class CardEditorState {
 class CardEditorController extends AutoDisposeFamilyNotifier<CardEditorState?, String> {
   final _log = AppLogger.tag('CardEditor');
 
+  // Vị trí "thô" (chưa hút vào giữa) của phần tử đang kéo, cộng dồn suốt một
+  // lần kéo. Hiển thị = CardLayout.snap(thô).
+  String? _dragKey;
+  CardPosition? _dragRaw;
+
   @override
   CardEditorState? build(String templateId) {
     final t = ref.watch(greetingTemplateByIdProvider(templateId));
@@ -165,7 +170,13 @@ class CardEditorController extends AutoDisposeFamilyNotifier<CardEditorState?, S
     if (s == null) return;
     final spec = s.template.elements.firstWhere((e) => e.key == key);
     final cur = s.elements[key]!;
-    final next = CardLayout.move(from: cur.pos, dx: dx, dy: dy, mode: spec.drag);
+    if (_dragKey != key || _dragRaw == null) {
+      _dragKey = key;
+      _dragRaw = cur.pos;
+    }
+    final raw = CardLayout.drift(from: _dragRaw!, dx: dx, dy: dy, mode: spec.drag);
+    _dragRaw = raw;
+    final next = CardLayout.snap(raw, spec.drag);
     state = s.copyWith(
       elements: {...s.elements, key: cur.copyWith(pos: next)},
       snapping: next.snapped,
@@ -173,6 +184,8 @@ class CardEditorController extends AutoDisposeFamilyNotifier<CardEditorState?, S
   }
 
   void endDrag() {
+    _dragKey = null;
+    _dragRaw = null;
     final s = state;
     if (s == null) return;
     if (s.snapping) state = s.copyWith(snapping: false);

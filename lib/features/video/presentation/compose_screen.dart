@@ -166,6 +166,11 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> {
     final draft = ref.watch(videoDraftProvider);
     final ctrl = ref.read(videoDraftProvider.notifier);
     final tracks = ref.watch(musicTracksProvider).valueOrNull ?? const [];
+    if (!draft.musicTouched && tracks.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) ref.read(videoDraftProvider.notifier).applyDefaultMusic(tracks);
+      });
+    }
     final accent = Theme.of(context).colorScheme.primary;
     final suggestions = draft.template?.suggestedMessages ?? const <String>[];
 

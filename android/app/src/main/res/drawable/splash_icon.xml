@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon cho splash Android 12+. Icon app là PNG vuông (không phải adaptive
+     icon) nên nếu để hệ thống tự lấy, nó bị bọc trong nền tròn TRẮNG. Dùng
+     drawable riêng: vùng icon 240dp, hệ thống cắt theo vòng tròn 160dp ở giữa;
+     inset 27% mỗi cạnh -> icon ~110dp nằm trọn trong vòng tròn, không bị cắt góc
+     (inset theo % vì ảnh mipmap chỉ 48dp, hệ thống phóng cả drawable lên 240dp). -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@mipmap/ic_launcher"
+    android:inset="27%" />

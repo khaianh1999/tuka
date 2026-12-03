@@ -1,7 +1,9 @@
 // ============================================================================
 // Màn 7 – Chi tiết mẫu video
-// Ảnh xem trước, thông số, mô tả; nút "Dùng mẫu này" -> khởi tạo VideoDraft
-// rồi sang màn chọn ảnh. Mẫu VIP mà chưa có VIP -> mở màn Gói VIP.
+// Ảnh xem trước, thông số, mô tả, dải "Các cảnh trong mẫu" (vẽ bằng chính
+// SceneComposer nên giống hệt video sẽ dựng) và đặc điểm riêng của mẫu (bố cục,
+// hiệu ứng, chuyển cảnh). Nút "Dùng mẫu này" -> khởi tạo VideoDraft rồi sang
+// màn chọn ảnh. Mẫu VIP mà chưa có VIP -> mở màn Gói VIP.
 // ============================================================================
 
 import 'dart:ui' show ImageFilter;
@@ -16,9 +18,11 @@ import '../../../app/theme/app_theme.dart';
 import '../../../core/widgets/storage_image.dart';
 import '../../occasions/occasion.dart';
 import '../../premium/data/purchase_service.dart';
+import '../application/scene_assets.dart';
 import '../application/video_catalog.dart';
 import '../application/video_draft.dart';
 import '../domain/video_models.dart';
+import '../domain/video_style.dart';
 
 class TemplateDetailScreen extends ConsumerWidget {
   const TemplateDetailScreen({super.key, required this.id});
@@ -111,6 +115,29 @@ class TemplateDetailScreen extends ConsumerWidget {
                                 ),
                               ),
                             ],
+                            const SizedBox(height: 24),
+                            Text(
+                              'CÁC CẢNH TRONG MẪU',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 11 * 0.18,
+                                color: AppColors.ivory.withValues(alpha: 0.6),
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            _ScenesStrip(template: t),
+                            const SizedBox(height: 14),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: [
+                                _Chip(t.style.layout.label),
+                                if (t.style.particles != ParticleKind.none) _Chip(t.style.particles.label),
+                                _Chip(t.style.motion.label),
+                                for (final l in t.style.transitionLabels.take(2)) _Chip(l),
+                              ],
+                            ),
                           ],
                         ),
                       ),
@@ -163,6 +190,60 @@ class TemplateDetailScreen extends ConsumerWidget {
   static String _durationLabel(VideoTemplate t) {
     final total = (t.durationFor(t.typicalPhotos).inMilliseconds / 1000).round();
     return '${total ~/ 60}:${(total % 60).toString().padLeft(2, '0')}';
+  }
+}
+
+/// Dải ảnh nhỏ các cảnh: mở đầu, 2 cảnh ảnh (dùng ảnh mẫu làm ảnh của bạn), kết thúc.
+class _ScenesStrip extends ConsumerWidget {
+  const _ScenesStrip({required this.template});
+
+  final VideoTemplate template;
+
+  static const _w = 108.0;
+  static const _h = _w * 16 / 9;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scenes = ref.watch(templateScenePreviewsProvider(template));
+    final images = scenes.valueOrNull;
+    if (scenes.hasError) return const SizedBox.shrink();
+    final count = images?.length ?? 4;
+    final labels = count == 4
+        ? const ['Mở đầu', 'Ảnh của bạn', 'Ảnh tiếp theo', 'Kết thúc']
+        : const ['Mở đầu', 'Kết thúc'];
+    return SizedBox(
+      height: _h + 26,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        clipBehavior: Clip.none,
+        itemCount: count,
+        separatorBuilder: (_, __) => const SizedBox(width: 10),
+        itemBuilder: (context, i) => Semantics(
+          label: 'Cảnh ${labels[i].toLowerCase()} của mẫu ${template.name}',
+          image: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: SizedBox(
+                  width: _w,
+                  height: _h,
+                  child: images == null
+                      ? const ColoredBox(color: AppColors.surface)
+                      : Image.memory(images[i], fit: BoxFit.cover, gaplessPlayback: true),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                labels[i],
+                style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 

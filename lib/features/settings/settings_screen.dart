@@ -19,6 +19,7 @@ import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_theme.dart';
 import '../../core/config/app_config.dart';
 import '../../core/platform/app_info.dart';
+import '../photo_picker/data/photo_library_service.dart';
 import '../premium/data/purchase_service.dart';
 import '../remote_config/data/remote_config_repository.dart';
 import '../update_gate/application/store_updater.dart';
@@ -57,7 +58,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
   Future<void> _loadPhotoPermission() async {
     try {
       final s = await PhotoManager.getPermissionState(
-        requestOption: const PermissionRequestOption(),
+        requestOption: kPhotoPermissionOption,
       );
       if (mounted) setState(() => _photoPermission = s);
     } catch (_) {

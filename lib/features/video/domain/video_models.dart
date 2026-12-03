@@ -13,8 +13,10 @@
 //   "transition": "fade",             // tên hiệu ứng xfade của FFmpeg
 //   "frameImage": "videoTemplates/dao-no/frame.png",   // khung trang trí (tùy chọn)
 //   "defaultMusicId": "xuan-sum-vay",
-//   "suggestedMessages": ["2026 của nhà mình", "Năm mới bình an"]
+//   "suggestedMessages": ["2026 của nhà mình", "Năm mới bình an"],
+//   "style": { "layout": "polaroid", "particles": "peach", ... }  // xem VideoStyle
 // }
+// Video = cảnh mở đầu + N ảnh + cảnh kết, tổng tối đa 45 giây (VideoTiming).
 //
 // MusicTrack (collection `musicTracks`):
 // { "enabled": true, "name": "Xuân sum vầy", "artist": "...",
@@ -26,6 +28,8 @@ import 'package:flutter/foundation.dart';
 
 import '../../../core/utils/json_read.dart';
 import '../../content/domain/content_meta.dart';
+import 'video_style.dart';
+import 'video_timing.dart';
 
 @immutable
 class VideoTemplate implements HasContentMeta {
@@ -45,6 +49,7 @@ class VideoTemplate implements HasContentMeta {
     this.frameImage,
     this.defaultMusicId,
     this.suggestedMessages = const [],
+    this.style = const VideoStyle(),
   });
 
   factory VideoTemplate.fromDoc(String id, Map<String, dynamic> m) =>
@@ -64,6 +69,11 @@ class VideoTemplate implements HasContentMeta {
         frameImage: m.strOrNull('frameImage'),
         defaultMusicId: m.strOrNull('defaultMusicId'),
         suggestedMessages: m.strings('suggestedMessages'),
+        style: VideoStyle.resolve(
+          templateId: id,
+          occasion: m.strOrNull('occasion'),
+          data: m['style'] is Map ? Map<String, dynamic>.from(m['style'] as Map) : null,
+        ),
       );
 
   @override
@@ -85,6 +95,9 @@ class VideoTemplate implements HasContentMeta {
   final String? defaultMusicId;
   final List<String> suggestedMessages;
 
+  /// Bố cục, chuyển động, hiệu ứng... làm mỗi mẫu ra video khác nhau.
+  final VideoStyle style;
+
   String get id => meta.id;
 
   /// Số ảnh dùng cho nhãn thẻ, luôn nằm trong [minPhotos, maxPhotos].
@@ -93,12 +106,16 @@ class VideoTemplate implements HasContentMeta {
           : ((minPhotos + maxPhotos) / 2).round())
       .clamp(minPhotos, maxPhotos);
 
-  /// Thời lượng video với [photos] ảnh: N*d - (N-1)*t (xfade chồng lên nhau).
-  Duration durationFor(int photos) {
-    if (photos <= 0) return Duration.zero;
-    final s = photos * secondsPerPhoto - (photos - 1) * transitionSeconds;
-    return Duration(milliseconds: (s * 1000).round());
-  }
+  /// Thời lượng từng cảnh khi dựng với [photos] ảnh (xem VideoTiming).
+  VideoTiming timingFor(int photos, {int maxSeconds = 45}) => VideoTiming.of(
+        photos: photos,
+        templateSecondsPerPhoto: secondsPerPhoto,
+        transitionSeconds: transitionSeconds,
+        maxSeconds: maxSeconds,
+      );
+
+  /// Thời lượng video với [photos] ảnh, gồm cảnh mở đầu và kết thúc.
+  Duration durationFor(int photos) => photos <= 0 ? Duration.zero : timingFor(photos).total;
 
   /// "12 ảnh · 0:45"
   String get summaryLabel {

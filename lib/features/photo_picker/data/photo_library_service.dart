@@ -28,11 +28,20 @@ class MonthGroup {
   String get label => 'Tháng $month/$year';
 }
 
+/// Chỉ xin quyền ẢNH. Mặc định photo_manager xin cả ảnh lẫn video
+/// (RequestType.common); manifest không khai báo READ_MEDIA_VIDEO nên Android
+/// luôn trả về `limited` dù người dùng đã chọn "Cho phép tất cả".
+const kPhotoPermissionOption = PermissionRequestOption(
+  androidPermission: AndroidPermission(type: RequestType.image, mediaLocation: false),
+);
+
 class PhotoLibraryService {
   final _log = AppLogger.tag('PhotoLibrary');
 
   Future<bool> requestAccess() async {
-    final state = await PhotoManager.requestPermissionExtend();
+    final state = await PhotoManager.requestPermissionExtend(
+      requestOption: kPhotoPermissionOption,
+    );
     _log.i('Quyền ảnh: $state (hasAccess=${state.hasAccess})');
     return state.hasAccess;
   }

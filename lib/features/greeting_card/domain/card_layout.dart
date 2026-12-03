@@ -40,7 +40,19 @@ abstract final class CardLayout {
   static const coupletMaxY = 0.74;
 
   /// Vị trí mới sau khi kéo một đoạn (dx, dy) tính theo tỷ lệ khung.
+  /// Chỉ đúng cho MỘT bước kéo. Khi kéo liên tục, cộng dồn bằng [drift] trên
+  /// vị trí "thô" rồi mới [snap] để hiển thị (xem CardEditorController.drag):
+  /// nếu hút sau từng bước nhỏ, chữ đang ở giữa sẽ bị kéo về 0.5 mãi mãi.
   static CardPosition move({
+    required CardPosition from,
+    required double dx,
+    required double dy,
+    required DragMode mode,
+  }) =>
+      snap(drift(from: from, dx: dx, dy: dy, mode: mode), mode);
+
+  /// Cộng (dx, dy) và giữ trong lề an toàn, KHÔNG hút vào giữa.
+  static CardPosition drift({
     required CardPosition from,
     required double dx,
     required double dy,
@@ -55,14 +67,18 @@ abstract final class CardLayout {
           (from.y + dy).clamp(coupletMinY, coupletMaxY).toDouble(),
         );
       case DragMode.free:
-        var x = (from.x + dx).clamp(safeMargin, 1 - safeMargin).toDouble();
-        final y = (from.y + dy).clamp(safeMargin, 1 - safeMargin).toDouble();
-        var snapped = false;
-        if ((x - 0.5).abs() < snapThreshold) {
-          x = 0.5;
-          snapped = true;
-        }
-        return CardPosition(x, y, snapped: snapped);
+        return CardPosition(
+          (from.x + dx).clamp(safeMargin, 1 - safeMargin).toDouble(),
+          (from.y + dy).clamp(safeMargin, 1 - safeMargin).toDouble(),
+        );
     }
+  }
+
+  /// Hút vào đường giữa khi tâm chữ cách < [snapThreshold].
+  static CardPosition snap(CardPosition raw, DragMode mode) {
+    if (mode == DragMode.free && (raw.x - 0.5).abs() < snapThreshold) {
+      return CardPosition(0.5, raw.y, snapped: true);
+    }
+    return CardPosition(raw.x, raw.y);
   }
 }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+: hệ thống tự vẽ splash (icon app ở giữa). Đặt nền tối cho
+         đồng bộ với giao diện TuKA thay vì nền trắng mặc định. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <!-- Icon app là ảnh vuông (không phải adaptive icon) nên hệ thống đặt nó
+             trong vòng tròn; tô vòng tròn cùng màu nền để không lộ viền trắng. -->
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+</resources>

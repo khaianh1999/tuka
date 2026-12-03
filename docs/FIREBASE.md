@@ -98,6 +98,7 @@ Comment đầu mỗi file model có ví dụ JSON đầy đủ.
 
 Đường dẫn cố định, document chỉ lưu đường dẫn: `occasions/<id>/`, `videoTemplates/<id>/`, `greetings/<id>/`, `gifts/<id>.jpg`, `fonts/`, `music/`.
 Ảnh quà: vuông 600×600. Nền thiệp: 1080×1350. Ảnh nền trang chủ: 780×840.
+Nhạc nền: AAC `.m4a` 160 kbps, chuẩn hoá -16 LUFS. Hai bài có sẵn (`music/xuan-sum-vay.m4a`, `music/am-ap-dau-nam.m4a`) là nhạc gốc tạo bằng `tool/music/synth_music.py` (TuKA sở hữu, không cần giấy phép). Nhạc mua/thuê ngoài: ghi số hợp đồng vào trường `license`.
 
 ## Quyền
 

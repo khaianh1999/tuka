@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nền tối của app (AppColors.lacquer). Dùng cho splash để không chớp trắng. -->
+    <color name="splash_background">#120807</color>
+</resources>

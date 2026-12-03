@@ -12,7 +12,7 @@
     "artist": "Đàn tranh, sáo",
     "file": "music/xuan-sum-vay.m4a",
     "seconds": 45,
-    "license": "[SỐ HỢP ĐỒNG / GIẤY PHÉP]"
+    "license": "Nhạc gốc của TuKA, tổng hợp bằng tool/music/synth_music.py – không cần giấy phép bên ngoài"
   },
   "am-ap-dau-nam": {
     "enabled": true,
@@ -27,6 +27,6 @@
     "artist": "Piano nhẹ",
     "file": "music/am-ap-dau-nam.m4a",
     "seconds": 50,
-    "license": "[SỐ HỢP ĐỒNG / GIẤY PHÉP]"
+    "license": "Nhạc gốc của TuKA, tổng hợp bằng tool/music/synth_music.py – không cần giấy phép bên ngoài"
   }
 }
